@@ -125,11 +125,11 @@
 
 **Release 1**
 - [x] AC-1: A listing page's `<link rel="canonical">` and `offers.url` are the slug URL (unit test, both listing layouts). *(2026-11-27, `ListingPage.schema.test.js`)*
-- [ ] AC-2: `GET /l/{id}` → 301 to `/l/{slug}/{id}` with the query string kept; `GET /l/{wrong-slug}/{id}` → 301 to the current slug (SSR curl). *(Unit tests pass for both cases setting the permanent flag, and `server/index.js` sends 301 when it is set. SSR curl not run: needs a fresh build.)*
-- [ ] AC-3: Every `<loc>` in the listings sitemap has a slug and returns 200 (unit test, plus a curl sample of 5). *(Unit tests pass. Local server 2026-11-27: 7,390 `<loc>`, all `/l/{slug}/{id}`, first build about 18 s. 200 check on a sample still to do.)*
+- [x] AC-2: `GET /l/{id}` → 301 to `/l/{slug}/{id}` with the query string kept; `GET /l/{wrong-slug}/{id}` → 301 to the current slug (SSR curl). *(2026-11-27, local SSR on a fresh build: `/l/{id}?utm…` → 301 to the slug URL with the query kept; `/l/old-title/{id}` → 301; slug URL → 200 with matching canonical and `offers.url`.)*
+- [x] AC-3: Every `<loc>` in the listings sitemap has a slug and returns 200 (unit test, plus a curl sample of 5). *(2026-11-27: unit tests; local sitemap 7,390 `<loc>`, all slug form; 5 sampled across the file all 200.)*
 - [ ] AC-4: The homepage JSON-LD contains no `Product` node without `offers` (unit test). Rich Results Test on `/` shows no Product snippet errors. *(Unit test passes; Rich Results Test after deploy.)*
-- [ ] AC-5: `/brands/doesnotexist`, `/categories/nope`, `/occasions/nope`, `/l/not-a-uuid` → 404 (SSR curl); a known occasion still renders 200. *(Unit tests pass for each: duck stores 404, CategoryPage renders NotFoundPage, `isUnknownOccasionSlug`, listing 400 → notfound. SSR curl not run.)*
-- [ ] AC-6: A simulated listing API 5xx/429 on SSR → 503 with `Retry-After` and `X-Robots-Tag: noindex` (unit test of the server branch, or SSR curl with the API unreachable). *(Unit tests pass for 429/500/503 setting the unavailable flag; the server branch is not covered by a test.)*
+- [x] AC-5: `/brands/doesnotexist`, `/categories/nope`, `/occasions/nope`, `/l/not-a-uuid` → 404 (SSR curl); a known occasion still renders 200. *(2026-11-27 local SSR: `/brands/doesnotexist`, `/brands/pluchi`, `/categories/nope`, `/occasions/nope`, `/occasions/toString`, `/l/not-a-uuid` → 404; `/categories/Fashion`, `/occasions/wedding`, `/occasions/diwali`, `/gifts`, `/` → 200. Note: the local server ran without `REACT_APP_ENV=development`, so its brand map is empty and every `/brands/:slug` 404s locally; check a real brand page returns 200 after deploy.)*
+- [ ] AC-6: A simulated listing API 5xx/429 on SSR → 503 with `Retry-After` and `X-Robots-Tag: noindex` (unit test of the server branch, or SSR curl with the API unreachable). *(Unit tests pass for 429/500/503. The server's 503 branch fired in local SSR (a malformed id returned 503 before the 404 fix); the `Retry-After` and `X-Robots-Tag` headers were not captured.)*
 - [x] AC-7: A closed listing's Offer is `OutOfStock`; a listing with no price emits no Product node (unit tests). *(2026-11-27)*
 - [x] AC-8: Existing tests still pass: no `audience`, no `shippingDetails`, seller is the brand. *(2026-11-27: full client suite in band 188/188 suites, server suite 15/15.)*
 
@@ -169,7 +169,7 @@ After deploy (owner):
 
 | Item | Status | Notes |
 |---|---|---|
-| R1-1 to R1-5 | 🟡 Built, not merged | web-client branch `fix/search-console-indexing` (`6fff846e6`). Unit and server tests green. SSR curl checks (AC-2, AC-5, AC-6) and post-deploy checks still open |
+| R1-1 to R1-5 | 🟡 Built, not merged | web-client branch `fix/search-console-indexing`. Unit, server and local SSR checks pass (2026-11-27). Post-deploy checks still open |
 | R2-1, R2-2 | 🟡 R2-1 done (already true); R2-2 open | see AC-10 |
 | R2-3 | 🔲 Later | content work |
 | §5 shipping P2.1 | ⛔ Blocked | price-accuracy check |
