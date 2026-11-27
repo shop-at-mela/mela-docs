@@ -392,6 +392,7 @@ Thresholds are text about the brand's whole order. Never compare them with this 
 ### Nice to Have (P2): offer-level structured data
 
 **P2.1: `offers.shippingDetails`** ⛔ blocked
+- **Status 2026-11-27:** condition 1 (seller = brand, Rich Results Test passed) is met. Condition 2 (price-accuracy check) is not done; condition 3 holds until early January 2027. The Search Console merchant-listing warnings are tracked in `search-console-indexing-fixes-prd.md` §5, which keeps this field out until conditions 2 and 3 are met.
 - **Why it's blocked:** with `offers.seller` = Mela and `offers.url` = Mela's page (today), shippingDetails would assert that Mela ships the product. That breaks the no-retailer rule and risks a mismatch in Google's product listings, because Mela's price is "Estimated from Indian retail price" and won't match the brand's checkout.
 - **Unblock conditions** (all three):
   1. P1.9 seller = brand shipped and passing the Rich Results Test.

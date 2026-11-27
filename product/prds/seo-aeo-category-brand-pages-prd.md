@@ -709,4 +709,5 @@ This PRD defines the **page content and SEO requirements**. The `technical/sitem
 - **Brand comparison pages** (e.g., `/compare/masilo-vs-baby-forest`) — Future; powerful SEO/AEO target.
 - **Programmatic SEO pages** (age-group × category × certification matrix) — e.g., `/categories/baby-clothing/newborn/organic` — Very high volume potential; evaluate after Phase 1 performance data.
 - **`/u/:id` → `/brands/:brandSlug` 301 redirect** — P2; implement after canonical tag approach is validated in Search Console.
+- **Update 2026-11-27:** 404s for unknown brand, category and occasion slugs, and the listing canonical/redirect rules, are now specified and built under `search-console-indexing-fixes-prd.md`.
 - **International SEO / hreflang** — Out of scope for current US-only focus.
