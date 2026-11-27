@@ -2,7 +2,7 @@
 
 **Document Owner:** Product / SEO
 **Last Updated:** 2026-11-27
-**Status:** Ready: Release 1 and Release 2 items R2-1, R2-2 in build
+**Status:** Release 1 built on branch `fix/search-console-indexing` (not merged); R2-2 open
 **Priority:** P0: Google is spending its crawl on redirects and empty pages instead of products
 **Related PRDs:** `seo-aeo-category-brand-pages-prd.md` (bad-slug 404s, `/u/:id` redirect), `international-shipping-transparency-prd.md` (P2.1 `shippingDetails`), `dev-to-production-migration-prd.md` (www root URL, sitemap)
 
@@ -124,18 +124,18 @@
 ## 4. Acceptance Criteria
 
 **Release 1**
-- [ ] AC-1: A listing page's `<link rel="canonical">` and `offers.url` are the slug URL (unit test, both listing layouts).
-- [ ] AC-2: `GET /l/{id}` → 301 to `/l/{slug}/{id}` with the query string kept; `GET /l/{wrong-slug}/{id}` → 301 to the current slug (SSR curl).
-- [ ] AC-3: Every `<loc>` in the listings sitemap has a slug and returns 200 (unit test, plus a curl sample of 5).
-- [ ] AC-4: The homepage JSON-LD contains no `Product` node without `offers` (unit test). Rich Results Test on `/` shows no Product snippet errors.
-- [ ] AC-5: `/brands/doesnotexist`, `/categories/nope`, `/occasions/nope`, `/l/not-a-uuid` → 404 (SSR curl); a known occasion still renders 200.
-- [ ] AC-6: A simulated listing API 5xx/429 on SSR → 503 with `Retry-After` and `X-Robots-Tag: noindex` (unit test of the server branch, or SSR curl with the API unreachable).
-- [ ] AC-7: A closed listing's Offer is `OutOfStock`; a listing with no price emits no Product node (unit tests).
-- [ ] AC-8: Existing tests still pass: no `audience`, no `shippingDetails`, seller is the brand.
+- [x] AC-1: A listing page's `<link rel="canonical">` and `offers.url` are the slug URL (unit test, both listing layouts). *(2026-11-27, `ListingPage.schema.test.js`)*
+- [ ] AC-2: `GET /l/{id}` → 301 to `/l/{slug}/{id}` with the query string kept; `GET /l/{wrong-slug}/{id}` → 301 to the current slug (SSR curl). *(Unit tests pass for both cases setting the permanent flag, and `server/index.js` sends 301 when it is set. SSR curl not run: needs a fresh build.)*
+- [ ] AC-3: Every `<loc>` in the listings sitemap has a slug and returns 200 (unit test, plus a curl sample of 5). *(Unit tests pass. Local server 2026-11-27: 7,390 `<loc>`, all `/l/{slug}/{id}`, first build about 18 s. 200 check on a sample still to do.)*
+- [ ] AC-4: The homepage JSON-LD contains no `Product` node without `offers` (unit test). Rich Results Test on `/` shows no Product snippet errors. *(Unit test passes; Rich Results Test after deploy.)*
+- [ ] AC-5: `/brands/doesnotexist`, `/categories/nope`, `/occasions/nope`, `/l/not-a-uuid` → 404 (SSR curl); a known occasion still renders 200. *(Unit tests pass for each: duck stores 404, CategoryPage renders NotFoundPage, `isUnknownOccasionSlug`, listing 400 → notfound. SSR curl not run.)*
+- [ ] AC-6: A simulated listing API 5xx/429 on SSR → 503 with `Retry-After` and `X-Robots-Tag: noindex` (unit test of the server branch, or SSR curl with the API unreachable). *(Unit tests pass for 429/500/503 setting the unavailable flag; the server branch is not covered by a test.)*
+- [x] AC-7: A closed listing's Offer is `OutOfStock`; a listing with no price emits no Product node (unit tests). *(2026-11-27)*
+- [x] AC-8: Existing tests still pass: no `audience`, no `shippingDetails`, seller is the brand. *(2026-11-27: full client suite in band 188/188 suites, server suite 15/15.)*
 
 **Release 2**
-- [ ] AC-9: `/brands/{slug}?x=1` canonical is `/brands/{slug}`.
-- [ ] AC-10: `/l/{slug}/{id}/anything` → 404 for an anonymous request.
+- [x] AC-9: `/brands/{slug}?x=1` canonical is `/brands/{slug}`. *(Already true: `ProfilePage.js` passes a query-free `brandCanonicalUrl`. Verified in code, no new change.)*
+- [ ] AC-10: `/l/{slug}/{id}/anything` → 404 for an anonymous request. *(Not done: restricting the route to `:variant(draft|pending-approval)` breaks link building, because this repo's path-to-regexp v8 does not accept regex params. Needs explicit routes per variant; low priority.)*
 
 ---
 
@@ -169,7 +169,7 @@ After deploy (owner):
 
 | Item | Status | Notes |
 |---|---|---|
-| R1-1 to R1-5 | 🔲 In build | web-client feature branch |
-| R2-1, R2-2 | 🔲 In build | |
+| R1-1 to R1-5 | 🟡 Built, not merged | web-client branch `fix/search-console-indexing` (`6fff846e6`). Unit and server tests green. SSR curl checks (AC-2, AC-5, AC-6) and post-deploy checks still open |
+| R2-1, R2-2 | 🟡 R2-1 done (already true); R2-2 open | see AC-10 |
 | R2-3 | 🔲 Later | content work |
 | §5 shipping P2.1 | ⛔ Blocked | price-accuracy check |
