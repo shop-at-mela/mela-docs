@@ -143,12 +143,12 @@
 **Not doing:** `lastmod` (no reliable modified time; `createdAt` would mislead), `priority`/`changefreq`, an image sitemap, filtered or chip URLs, `/s`, `/l/:id`, `/brands/:slug/:variant`, splitting the listings sitemap (not until close to 10,000), and relying on `Crawl-Delay` (Google ignores it).
 
 **Acceptance criteria**
-- [ ] AC-R3-1: `sitemap-default.xml` contains `/gifts`. Every `/occasions/x` in it returns 200 with no `noindex` and has at least one listing (unit test with a mocked SDK, plus SSR curl).
-- [ ] AC-R3-2: an occasion with zero listings is absent from the sitemap, and its page renders `noindex, follow` (unit tests).
-- [ ] AC-R3-3: a category with zero listings is absent from the sitemap (unit test).
-- [ ] AC-R3-4: `sitemap-index.xml` lists exactly two children (default, recent-listings). `/sitemap-recent-pages.xml` returns 404.
-- [ ] AC-R3-5: 5 concurrent cold calls trigger one listings build (page 1 queried once). After the TTL, a request gets the stale body at once and a rebuild runs in the background (unit tests). The warm-up runs at server start and its errors are caught.
-- [ ] AC-R3-6: a mocked 403 from `listings.query` returns one empty urlset, with no second response and no 500. The listings `Cache-Control` max-age is 21600.
+- [~] AC-R3-1 *(unit tests pass 2026-11-28; SSR curl not run)*: `sitemap-default.xml` contains `/gifts`. Every `/occasions/x` in it returns 200 with no `noindex` and has at least one listing (unit test with a mocked SDK, plus SSR curl).
+- [x] AC-R3-2 *(unit tests: sitemap filter + `isGiftingConfirmedEmpty`; page render not tested)*: an occasion with zero listings is absent from the sitemap, and its page renders `noindex, follow` (unit tests).
+- [x] AC-R3-3 *(unit test)*: a category with zero listings is absent from the sitemap (unit test).
+- [x] AC-R3-4 *(unit tests: index children, route falls through to `next()`; live 404 to check after deploy)*: `sitemap-index.xml` lists exactly two children (default, recent-listings). `/sitemap-recent-pages.xml` returns 404.
+- [x] AC-R3-5 *(unit tests: 5 concurrent calls = 1 build; stale served with Age > TTL, then rebuild)*: 5 concurrent cold calls trigger one listings build (page 1 queried once). After the TTL, a request gets the stale body at once and a rebuild runs in the background (unit tests). The warm-up runs at server start and its errors are caught.
+- [x] AC-R3-6 *(unit test)*: a mocked 403 from `listings.query` returns one empty urlset, with no second response and no 500. The listings `Cache-Control` max-age is 21600.
 - [ ] AC-R3-7 (owner, after deploy): resubmit `sitemap-index.xml` in Search Console, remove the old `sitemap-recent-pages.xml` entry, 0 errors.
 
 ---
@@ -199,5 +199,5 @@ After deploy (owner):
 | R1-1 to R1-5 | ✅ Deployed | merged to main and deployed by the owner 2026-11-27. Production spot-checks pass (301, 200, 404). AC-4 and AC-6 post-deploy checks still open |
 | R2-1, R2-2 | 🟡 R2-1 done (already true); R2-2 open | see AC-10 |
 | R2-3 | 🔲 Later | content work |
-| R3-1 to R3-6 | 🔲 Building | sitemap hygiene, web-client branch `fix/sitemap-hygiene` |
+| R3-1 to R3-6 | 🟡 Built, not merged | web-client `fix/sitemap-hygiene` `484357b01`. Server 235/235, client 213/213 suites (2026-11-28). Not checked with SSR |
 | §5 shipping P2.1 | ⛔ Won't do (v1) | pages link out, so not eligible for merchant listings (2026-11-28) |
