@@ -52,7 +52,7 @@
 | Copy comprehension test (5 people) | Post-launch check | ❌ Not started | Run on the live pages (§12 Q12). 3 recruits named in UXR; 2 more needed |
 | Mockup (mobile first) + `/ux-design panel` | P1 gate | ✅ Panel run 2026-10-06; both device checks passed 2026-10-09 | `nimbalyst-local/mockups/international-shipping-transparency-mobile.mockup.html`. Owner phone checks: Fizzy Goblet duty sentence visible on first load at 375 × 667; trust sheet Continue visible with the keyboard open. Desktop 1440px and loading states not drawn |
 | P1 per-brand display, brand page section, analytics, SEO fixes | P1 | ✅ Merged and live | web-client `79b74ee0c` (Stage 3), `fc2f5de1e` (copy), `b63597074` (possessives) on origin/main; live check 2026-10-09 (Isharya brand page shows its US shipping section). ACs still open: GTM/GA4 `duties_type` (§12 Q6) and the copy test (§12 Q12) |
-| P2 `offers.shippingDetails` | P2 | ⛔ Blocked | On P1.9 seller decision shipping + price-accuracy gate |
+| P2 `offers.shippingDetails` | P2 | ⛔ Won't do (v1) | 2026-11-28: Mela pages link out, so they aren't eligible for merchant listings (P2.1) |
 
 ---
 
@@ -391,7 +391,18 @@ Thresholds are text about the brand's whole order. Never compare them with this 
 
 ### Nice to Have (P2): offer-level structured data
 
-**P2.1: `offers.shippingDetails`** ⛔ blocked
+**P2.1: `offers.shippingDetails`** ⛔ won't do in v1 *(decision 2026-11-28; the design below is kept for reference)*
+- **Decision 2026-11-28: don't build it.** Google's merchant listing docs (checked 2026-11-28) make the field useless for Mela, whatever the three conditions below say:
+  1. **Mela pages aren't eligible for merchant listings.** Google: "Only pages where a shopper can purchase a product are eligible for merchant listing experiences, not pages with links to other sites that sell the product." Every Mela product page links out to the brand's store. `shippingDetails` only feeds merchant listings, so adding it earns nothing. Mela stays eligible for Product snippets, which don't use it.
+  2. **`deliveryTime` is listed as required inside `OfferShippingDetails`** (from a summary of the page's property table; confirm on the live page before relying on it). Mela doesn't collect delivery times, so markup without it would turn today's non-critical warning into an error.
+  3. **A free-over threshold can't be expressed at Offer level.** Google supports it only in Organization-level shipping policy (`Organization.hasShippingService` → `ShippingService.shippingConditions` with `orderValue.minValue` and `shippingRate.value: 0`). That markup describes the *site owner's* shipping, so on Mela it would claim Mela ships. Never use it.
+  4. **Shipping calculated at checkout has no markup.** Those brands could never be included anyway.
+- **What this means for Search Console:** the "Missing `shippingDetails`" and "Missing `hasMerchantReturnPolicy`" warnings in the Merchant listings report are expected and permanent while Mela links out to brand stores. Leave them. They're non-critical and don't affect Product snippets or indexing.
+- **What would reopen it:** shoppers buying on Mela's own pages (checkout on Mela). That's a business-model change, not an SEO task.
+- **The visible shipping line is unaffected.** Product pages keep reading `brandUsShipping` from the brand profile through `getBrandUsShipping(author)` for the on-page text, which is where shoppers actually see it.
+- **If P2.1 is ever reopened, the data path is already there:** `shopify_brands.py` (`us_shipping`, `us_shipping_fee`, `us_free_shipping_over_usd`, `us_shipping_checked`) → exporter → brand profile `publicData.brandUsShipping` → a pure builder in `src/util/productSchema.js` at render time. No per-listing data is needed. Add `us_price_checked` + result (condition 2) and delivery days (for `deliveryTime`) to the pipeline first. Emit only for flat-rate methods with exact USD fees (`feeApprox` unset), both checks within 90 days; for threshold brands, set the rate per product (0 if the item's own price clears the threshold).
+- **Return policy:** the same reasoning applies to `hasMerchantReturnPolicy`. Organization-level return markup would describe Mela's returns, which don't exist. Not added.
+- **Status 2026-11-27 (superseded):** condition 1 met; conditions 2 and 3 as below.
 - **Status 2026-11-27:** condition 1 (seller = brand, Rich Results Test passed) is met. Condition 2 (price-accuracy check) is not done; condition 3 holds until early January 2027. The Search Console merchant-listing warnings are tracked in `search-console-indexing-fixes-prd.md` §5, which keeps this field out until conditions 2 and 3 are met.
 - **Why it's blocked:** with `offers.seller` = Mela and `offers.url` = Mela's page (today), shippingDetails would assert that Mela ships the product. That breaks the no-retailer rule and risks a mismatch in Google's product listings, because Mela's price is "Estimated from Indian retail price" and won't match the brand's checkout.
 - **Unblock conditions** (all three):
@@ -461,7 +472,7 @@ Thresholds are text about the brand's whole order. Never compare them with this 
 - [ ] P1-17: SEO/AEO baselines captured before P1 ships: the answer-engine check logged in §7 (18 answers), and the Search Console `/brands/*` 28-day baseline recorded (or noted as unavailable if Search Console isn't verified).
 
 **P2**
-- [ ] P2-1: Unblock conditions met and documented; `shippingDetails` only on eligible brands; Rich Results Test clean.
+- [ ] ~~P2-1: Unblock conditions met and documented; `shippingDetails` only on eligible brands; Rich Results Test clean.~~ Won't do in v1 (P2.1 decision 2026-11-28).
 
 ---
 

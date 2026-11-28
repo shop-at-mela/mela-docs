@@ -141,16 +141,10 @@
 
 ## 5. Merchant listings: shipping and returns
 
-The two non-critical warnings stay for now, on purpose.
+**Decision 2026-11-28: the two warnings stay, permanently.** Google's merchant listing docs say only pages where a shopper can buy are eligible: "not pages with links to other sites that sell the product." Mela's product pages link out to brand stores, so they can't get merchant listings, and `shippingDetails` / `hasMerchantReturnPolicy` would earn nothing. Product snippets (the eligible experience) don't need them. Full reasoning and the kept design are in `international-shipping-transparency-prd.md` P2.1.
 
-- **`shippingDetails`:** `international-shipping-transparency-prd.md` P2.1 already designs it and sets three unblock conditions:
-  1. Seller = brand, passing the Rich Results Test. **Met** (P1.9, `getOfferSeller`, tested 2026-10-07).
-  2. Price-accuracy check: for USD-priced brands, Mela's price within 2% of the brand's US store price on 10 listings per brand. INR-converted brands stay excluded. **Not done** (a data check, not code).
-  3. `checkedAt` within 90 days. Checks ran 2026-10-04 and 2026-10-08, so valid until early January 2027.
-  Shape: `OfferShippingDetails` with `shippingDestination` US and `shippingRate` from `brandUsShipping.feeUsd`, for flat-rate methods only (`free`, `flat_rate`, `flat_rate_free_over_threshold`). Brands with `calculated_at_checkout` get none. Never `deliveryTime` (not collected). Whether Google's schema supports a free-over threshold here is unverified.
-  **Follow-up:** run the price-accuracy check, then build P2.1 for eligible brands.
-- **`hasMerchantReturnPolicy`:** there is no per-brand return data (`us_returns` is an open question in the shipping PRD §8). Not added.
-- **Never** add these fields with made-up or brand-average values to clear a warning.
+- Don't run Validate fix on the Merchant listings warnings; they won't clear.
+- **Never** add these fields with made-up or brand-average values, or as Organization-level markup (that would claim Mela ships and accepts returns).
 
 ---
 
@@ -161,7 +155,8 @@ After deploy (owner):
 2. Search Console: resubmit `sitemap-index.xml`.
 3. "Validate fix" on Product snippets, Soft 404, Alternate page with proper canonical, and Page with redirect. **Not** on the 404 bucket: those 404s are correct.
 4. URL Inspection live test on 5 samples: a listing slug URL, `/l/{id}`, a bad brand slug, a closed listing, the homepage. Check that Google's selected canonical equals the declared one.
-5. Expect movement over 2 to 8 weeks. 404s may rise briefly, then age out. "Page with redirect" won't reach zero: `/l/{id}` is now an intended 301.
+5. **Sitemap 502 on `sitemap-recent-pages.xml` (reported 2026-11-28):** re-fetched 2026-11-28 and it returned 200 in 0.3 s, with a valid but empty `<urlset>`. The app's own error path returns 500, never 502. A 502 comes from Cloudflare or Render when the origin isn't answering, most likely during the 2026-11-27 deploy restart. Action: resubmit the sitemap in Search Console. Optional cleanup: this sitemap is always empty, because every CMS page is on a fixed path, so it could be dropped from the sitemap index.
+6. Expect movement over 2 to 8 weeks. 404s may rise briefly, then age out. "Page with redirect" won't reach zero: `/l/{id}` is now an intended 301.
 
 ---
 
@@ -169,7 +164,7 @@ After deploy (owner):
 
 | Item | Status | Notes |
 |---|---|---|
-| R1-1 to R1-5 | 🟡 Built, not merged | web-client branch `fix/search-console-indexing`. Unit, server and local SSR checks pass (2026-11-27). Post-deploy checks still open |
+| R1-1 to R1-5 | ✅ Deployed | merged to main and deployed by the owner 2026-11-27. Production spot-checks pass (301, 200, 404). AC-4 and AC-6 post-deploy checks still open |
 | R2-1, R2-2 | 🟡 R2-1 done (already true); R2-2 open | see AC-10 |
 | R2-3 | 🔲 Later | content work |
-| §5 shipping P2.1 | ⛔ Blocked | price-accuracy check |
+| §5 shipping P2.1 | ⛔ Won't do (v1) | pages link out, so not eligible for merchant listings (2026-11-28) |
