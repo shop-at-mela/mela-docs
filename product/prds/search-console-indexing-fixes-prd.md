@@ -121,6 +121,38 @@
 
 ---
 
+## 3b. Release 3: sitemap hygiene *(added 2026-11-28, after an SEO panel review)*
+
+**Why:** the sitemap must list only pages that answer 200, are indexable and have content. A 502 on the always-empty `sitemap-recent-pages.xml`, a cold listings build of about 18 s, and occasion pages missing from the sitemap are the gaps. Panel: technical SEO, large-catalog e-commerce SEO, Google sitemap guidelines.
+
+**Requirements**
+- **R3-1 Occasion pages in the sitemap, only when non-empty.** Add `/gifts` to `sitemap-default.xml`. Add `/occasions/:slug` only if a `listings.query` (perPage 1, same `pub_occasion` filter the page uses) returns at least one listing. Do not gate by season: an always-indexed URL ranks better ahead of a festival. Leave out `/occasions/gifting` if it duplicates `/gifts`.
+- **R3-2 Empty occasion pages send `noindex, follow`.** `GiftingPage` uses the same "confirmed empty" rule as `isCategoryConfirmedEmpty` (not while loading or on error). This fixes a soft-404 pattern.
+- **R3-3 Empty categories out of the sitemap.** `CategoryPage` already sends noindex for confirmed-empty categories. `sitemap-default.xml` must apply the same non-empty check, so it never lists a noindex page.
+- **R3-4 Drop `sitemap-recent-pages.xml`.** Remove it from `sitemap-index.xml`, and let the route fall through to 404. Every CMS page has a fixed path already listed in the default sitemap.
+- **R3-5 Listings sitemap never makes Googlebot wait.**
+  - Warm it when the server starts (`app.listen` callback).
+  - Concurrent cold requests share one build (an in-flight promise).
+  - After the 6 h TTL, serve the stale copy and rebuild in the background.
+  - Log a warning at 80% of the 10,000-listing cap.
+- **R3-6 Bug fixes in `sitemapListings`.**
+  - The 403 branch sends a response and then also calls `res.status(500)`, a headers-already-sent error. Add a `return`.
+  - `Cache-Control` uses the 1-day `ttl` instead of `listingsTtl`.
+- Brands are already correct: `getAllBrandSlugs` excludes noindex brands, and delisted brands are removed from the config.
+
+**Not doing:** `lastmod` (no reliable modified time; `createdAt` would mislead), `priority`/`changefreq`, an image sitemap, filtered or chip URLs, `/s`, `/l/:id`, `/brands/:slug/:variant`, splitting the listings sitemap (not until close to 10,000), and relying on `Crawl-Delay` (Google ignores it).
+
+**Acceptance criteria**
+- [ ] AC-R3-1: `sitemap-default.xml` contains `/gifts`. Every `/occasions/x` in it returns 200 with no `noindex` and has at least one listing (unit test with a mocked SDK, plus SSR curl).
+- [ ] AC-R3-2: an occasion with zero listings is absent from the sitemap, and its page renders `noindex, follow` (unit tests).
+- [ ] AC-R3-3: a category with zero listings is absent from the sitemap (unit test).
+- [ ] AC-R3-4: `sitemap-index.xml` lists exactly two children (default, recent-listings). `/sitemap-recent-pages.xml` returns 404.
+- [ ] AC-R3-5: 5 concurrent cold calls trigger one listings build (page 1 queried once). After the TTL, a request gets the stale body at once and a rebuild runs in the background (unit tests). The warm-up runs at server start and its errors are caught.
+- [ ] AC-R3-6: a mocked 403 from `listings.query` returns one empty urlset, with no second response and no 500. The listings `Cache-Control` max-age is 21600.
+- [ ] AC-R3-7 (owner, after deploy): resubmit `sitemap-index.xml` in Search Console, remove the old `sitemap-recent-pages.xml` entry, 0 errors.
+
+---
+
 ## 4. Acceptance Criteria
 
 **Release 1**
@@ -167,4 +199,5 @@ After deploy (owner):
 | R1-1 to R1-5 | ✅ Deployed | merged to main and deployed by the owner 2026-11-27. Production spot-checks pass (301, 200, 404). AC-4 and AC-6 post-deploy checks still open |
 | R2-1, R2-2 | 🟡 R2-1 done (already true); R2-2 open | see AC-10 |
 | R2-3 | 🔲 Later | content work |
+| R3-1 to R3-6 | 🔲 Building | sitemap hygiene, web-client branch `fix/sitemap-hygiene` |
 | §5 shipping P2.1 | ⛔ Won't do (v1) | pages link out, so not eligible for merchant listings (2026-11-28) |
