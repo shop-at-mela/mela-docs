@@ -1,8 +1,8 @@
 # Search Console Indexing and Structured Data Fixes PRD
 
 **Document Owner:** Product / SEO
-**Last Updated:** 2026-11-27
-**Status:** Release 1 built on branch `fix/search-console-indexing` (not merged); R2-2 open
+**Last Updated:** 2026-12-04
+**Status:** Releases 1 and 3 deployed; Release 4 built on branch `fix/canonical-leaks` (not merged); R2-2 open
 **Priority:** P0: Google is spending its crawl on redirects and empty pages instead of products
 **Related PRDs:** `seo-aeo-category-brand-pages-prd.md` (bad-slug 404s, `/u/:id` redirect), `international-shipping-transparency-prd.md` (P2.1 `shippingDetails`), `dev-to-production-migration-prd.md` (www root URL, sitemap)
 
@@ -153,6 +153,51 @@
 
 ---
 
+## 3c. Release 4: canonical leaks *(added 2026-12-04)*
+
+**Trigger:** On about 2026-12-03, Search Console sent an alert: "Duplicate, Google chose different canonical than user." It affects **1 page**.
+
+**What happened:** Google chose the old address of a Nicobar socks listing as the page's official ("canonical") address:
+
+| | Address |
+|---|---|
+| Ours | `/l/cotton-socks-for-women-free-size-nicobar/6a45cb36-…` |
+| Google's pick | `/l/6a45cb36-…` |
+
+Until Release 1 (2026-11-27), our own site named that old address as official. Now it permanently redirects (301) to the new one. Google crawled the new page on 2026-11-30 but kept its earlier choice. Google says it can keep old groupings for up to two weeks.
+
+**Checks done 2026-12-03:**
+- 25 random sitemap listings: each slug URL returns 200 and names itself as canonical, and each old `/l/{id}` returns a 301 to it.
+- The site's own pages contain no links to `/l/{id}`.
+- Another listing (a Tarinika necklace) has already moved: Google indexed its new address.
+
+**No code fix is needed for the alert.** The review did find three small leaks.
+
+**Requirements**
+- **R4-1 Turn off the Render copy of the site (owner, in Render).** `discoveronmela.onrender.com` serves every page with 200. Search Console lists it as a page that led Google to the socks listing. Fix: in Render, open the service's Settings, go to Custom Domains and set Render Subdomain to Disabled; requests to it then get a 404. No code change. Before switching, confirm that no login callback or webhook uses that hostname.
+- **R4-2 No trailing slash in canonicals.** `/categories/Fashion/` used to name itself canonical, so Google saw two versions of each page. `Page.js` now drops a trailing slash from every canonical and `og:url`, except the root `/`, and keeps the query string. `canonicalRoutePath` is unchanged, because analytics uses it.
+- **R4-3 The homepage canonical ignores query strings.** `/?ref=1` used to name itself canonical. The homepage now always declares `https://www.shopatmela.com/`.
+
+**Open question: Soft 404 (1,989 pages, last crawled 2026-12-01)**
+- The visible examples are old `/l/{id}` addresses.
+- For one of them, Google reports that its 2026-12-01 fetch succeeded and that the page named its *old* address as official. After Release 1, that should not happen.
+- We sent requests to 8 of these addresses, two of them as Googlebot. Every one redirected to a full, in-stock product page.
+- Possible causes, none proven: Google showing old data, or a short outage during the crawl.
+- **Next check:** run Search Console's "Test Live URL" on 3 of them, and read the Render logs for Googlebot requests to `/l/{id}` on 2026-12-01. Write code only if these show a fault.
+- Don't click "Validate fix" on Soft 404 until the cause is known.
+- Don't click it on "Alternate page with proper canonical" either: that status is usually expected. Some entries, like `/gifts?price=0,50`, are correct.
+
+**Watch:** 1,506 of 7,390 sitemap listings share their name-slug with another listing; for example, 13 listings are "Creative Play Toy for Baby Choosekind". They have different IDs, so their URLs differ, but Google may treat near-identical pages as duplicates. The fix is better listing titles in the scraper, which needs its own plan.
+
+**Acceptance criteria**
+- [x] AC-R4-2 *(unit tests and local server, 2026-12-04)*: `/categories/Fashion/`, `/gifts/` and `/brands/` declare canonicals without the trailing slash. `/` keeps its slash.
+- [x] AC-R4-3 *(unit test and local server, 2026-12-04)*: `/?ref=1` and `/?utm_source=x` declare `/` as canonical.
+- [x] AC-R4-4 *(local server, 2026-12-04)*: listing pages are unchanged. A slug URL returns 200 with its own canonical, and `/l/{id}` returns a 301.
+- [ ] AC-R4-1 (owner): `curl -I https://discoveronmela.onrender.com/` returns 404.
+- [ ] AC-R4-5 (owner, around 2026-12-17): the socks listing has left the "Google chose different canonical" report, or the report has not grown.
+
+---
+
 ## 4. Acceptance Criteria
 
 **Release 1**
@@ -199,5 +244,8 @@ After deploy (owner):
 | R1-1 to R1-5 | ✅ Deployed | merged to main and deployed by the owner 2026-11-27. Production spot-checks pass (301, 200, 404). AC-4 and AC-6 post-deploy checks still open |
 | R2-1, R2-2 | 🟡 R2-1 done (already true); R2-2 open | see AC-10 |
 | R2-3 | 🔲 Later | content work |
-| R3-1 to R3-6 | 🟡 Built, not merged | web-client `fix/sitemap-hygiene` `484357b01`. Server 235/235, client 213/213 suites (2026-11-28). Not checked with SSR |
+| R3-1 to R3-6 | ✅ Deployed | web-client `484357b01`, merged and deployed by the owner. Production checked 2026-12-03: 2 sitemaps in the index; recent-pages returns 404 |
+| R4-1 | 🔲 Owner | turn off the Render subdomain |
+| R4-2, R4-3 | 🟡 Built, not merged | web-client `fix/canonical-leaks`. Client 213/213 suites, server 17/17 (2026-12-04); checked on a local server |
+| Soft 404 on old `/l/{id}` | 🔍 Investigating | see §3c |
 | §5 shipping P2.1 | ⛔ Won't do (v1) | pages link out, so not eligible for merchant listings (2026-11-28) |
