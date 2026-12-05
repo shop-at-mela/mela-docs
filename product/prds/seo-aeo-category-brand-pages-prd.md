@@ -1,8 +1,8 @@
 # SEO & AEO — Category Pages + Brand Storefront Pages PRD
 
 **Document Owner:** Product / SEO Team  
-**Last Updated:** 2026-10-13  
-**Status:** Partial — Category pages shipped with SEO schema; brand storefront SEO not yet built  
+**Last Updated:** 2026-12-05  
+**Status:** Partial — Category pages shipped with SEO schema; brand pages have canonical slugs, Organization schema and their own meta; breadcrumbs and product lists on brand pages not yet built  
 **Priority:** High — Organic acquisition foundation  
 **Related PRDs:** `brand-storefront-prd.md`, `brands-page-prd.md`, `technical/sitemap-prd.md`
 
@@ -17,13 +17,13 @@
 | Subcategory navigation pills on L0 pages | ✅ Shipped | `CategoryBreadcrumb` component + category pills |
 | `/brands` directory (`BrandsPage`) | ✅ Shipped | `src/containers/BrandsPage/BrandsPage.js` (266 lines) with canonical URL + schema |
 | `/brands/:brandSlug` → dedicated brand storefront | ❌ Not built | Route exists but renders `ProfilePage`, not a dedicated storefront with `Organization` JSON-LD |
-| `Organization` JSON-LD on brand pages | ❌ Not built | ProfilePage has no Organization entity schema |
+| `Organization` JSON-LD on brand pages | ✅ Shipped | `ProfilePage.js` builds an `Organization` node with `@id` and `url` set to `/brands/:slug` (checked 2026-12-05) |
 | `BreadcrumbList` on brand storefront pages | ❌ Not built | |
 | `ItemList` JSON-LD for brand's products | ❌ Not built | |
-| `<title>` + `<meta description>` per brand page | ❌ Not built | ProfilePage renders generic meta |
-| Brand slug canonical → `/brands/:brandSlug` | ❌ Not built | `/u/:id` does not redirect to or canonicalize to slug |
-| Category pages in `sitemap-default.xml` | ⚠️ Verify | Sitemap PRD covers this; verify after CategoryPage ship |
-| Brand slugs in `sitemap-brands.xml` | ⚠️ Verify | Requires slug registry in `configBrands.js` |
+| `<title>` + `<meta description>` per brand page | ✅ Shipped | Brand title includes the category, e.g. "Suta \| Indian Fashion Brand \| Mela", plus a brand description (live, checked 2026-12-05) |
+| Brand slug canonical → `/brands/:brandSlug` | ✅ Shipped | Brand pages declare `/brands/:slug` as canonical, and `/u/:id` redirects there (checked 2026-12-05). The redirect is a 302 (temporary); a 301 would be the stronger signal, a small follow-up |
+| Category pages in `sitemap-default.xml` | ✅ Shipped | 34 category URLs in the live sitemap (2026-12-05); empty categories are left out |
+| Brand slugs in the sitemap | ✅ Shipped | 23 `/brands/:slug` URLs in `sitemap-default.xml`, not a separate `sitemap-brands.xml` (live, 2026-12-05). Noindex brands are left out |
 | Editorial description + FAQ on category pages | ✅ Shipped | `CATEGORY_CONTENT` in `CategoryPage.js` expanded to self-contained 40–60 word paragraphs (rendered in the page header, satisfying the "first third" requirement); each category also gets one question-form `<h2>` + answer paragraph, mirrored as a `Question`/`Answer` JSON-LD node — rendered inside a **collapsed-by-default `<details>`/`<summary>` accordion after the product grid**, per this PRD's own §5A/§8C spec ("visible to user, not hidden," positioned near the bottom), not stacked in the header |
 | Last-reviewed date (published/updated) on category pages | ✅ Shipped | Manually maintained "content last reviewed" date per category (`CATEGORY_CONTENT_LAST_UPDATED`), stored next to its copy and bumped by hand only when that copy changes (never derived from listing data). Passed to `Page`'s existing `published`/`updated` props → `article:published_time` / `article:modified_time`, plus a small visible "Last reviewed {date}" line in the header |
 | Author/Organization byline on category pages | ✅ Shipped | Visible "Curated by the Mela team" byline (in the FAQ accordion, not the header — see note below) + `author`/`publisher` reference to the global Organization entity `Page.js` already injects (`@id: ${marketplaceRootURL}#organization`). No named author persona, no new entity |
@@ -33,7 +33,7 @@
 >
 > **2026-09-25 correction:** the first implementation pass stacked the FAQ question/answer/byline directly in the page `<header>`, above the subcategory pills and product grid — a real deviation from this PRD's own §5A/§8C spec (FAQ as a collapsible accordion, positioned after the product grid) that a design/research review caught: on mobile, the stacked header roughly tripled in height (~130px → ~380px), pushing the first product off-screen on first load. Corrected to match the original spec: the description paragraph + a minimal "Last reviewed" line stay in the header (needed there for the first-third requirement); the FAQ question/answer and "Curated by the Mela team" byline moved into a `<details>`/`<summary>` accordion after the product grid, collapsed by default, with the question/answer text still present in the DOM at all times so it stays crawlable regardless of expand state.
 
-**Overall:** Category page SEO is substantially built. Brand storefront SEO (Organization schema, canonical slugs, rich meta) is the remaining gap — blocked on the brand storefront PRD (`brand-storefront-prd.md`).
+**Overall:** Category page SEO is substantially built. Brand pages now have canonical slugs, Organization schema and their own meta (status table corrected 2026-12-05). Still missing on brand pages: `BreadcrumbList` and an `ItemList` of the brand's products.
 
 ---
 
