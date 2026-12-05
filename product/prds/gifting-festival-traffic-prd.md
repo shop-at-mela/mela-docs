@@ -46,6 +46,11 @@
 1. **`prompt_engine.py`** `create_enrichment_prompt()` emits one `item_aspects` **string** per product: `Field Name|field_key: Label|value_code|benefit; …`. Occasion already rides *inside* this string (there is **no** separate `Occasion` CSV column). New fields `gift_occasion` and `recipient` ride the same way.
 2. **`product-listing-integration`** `scripts/lib/models/listing-model.js` `parseItemAspects()` splits that string, reads each field's schema from a **listing-fields config fetched from GitHub = `web-client/src/config/configListing.js`** (`getFieldConfig`), validates values against `enumOptions`, and writes `result[field_key]` → `publicData[field_key]`. Unknown values are logged to `scripts/unmapped-item-aspect-options.json` and passed through.
 3. **`web-client/src/config/configListing.js`** is therefore the **single source of truth** for enum values. A value must exist there (and in the Sharetribe search schema via CLI) to be filterable.
+> **⚠️ Known issues (found 2026-12-05) — see `enrichment-pipeline-stage2-update-prd.md` §11:**
+> - `configListing.js` moved on 2026-09-28 (commit 6e9d37568). The upload script still looks for the old path, and its GitHub fallback returns 404, so values are **not checked** and multi-value fields are saved as plain text instead of lists.
+> - `parseItemAspects()` keeps **only the first value** of each field. A product tagged `diwali, wedding` is saved as `diwali` only. This has been true all along, not just since September.
+> - The live site reads filter values from **Sharetribe Console**, not from `configListing.js` (see the Day 2 note below). Console is the real source of truth for what shoppers can filter on.
+
 4. Field-key → publicData key is verbatim: `gift_occasion` → `publicData.gift_occasion` → filter `pub_gift_occasion`. Match existing lowercase `occasion` style; do not camelCase.
 
 ---
@@ -151,7 +156,7 @@ Without backfill, festival-specific pages are empty. After enrichment, re-run `p
 ### Day 1 acceptance
 - [ ] 10 sample products → valid JSON; `gift_occasion`/`recipient` present, 1–3 values each, **no over-tagging**; glossing applied ("Kansa (Bronze)…"); existing `item_aspects`/`seo_title`/`meta_description`/`search_synonyms` unchanged.
 - [x] `configListing.js` declares expanded `occasion` + `gift_occasion` + `recipient`; `flex-cli search set` run dev (search schema auto-registered on Console field creation — confirmed via `flex-cli search -m mela-dev`, all 3 show `multi-enum`/public). QA/prod still pending (dev-to-production-migration-prd.md scope).
-- [x] After ingest, `publicData.gift_occasion` / `publicData.recipient` are arrays in Sharetribe Console; `pub_gift_occasion=has_any:diwali` returns tagged listings. Verified via live WebFetch check.
+- [x] After ingest, `publicData.gift_occasion` / `publicData.recipient` are arrays in Sharetribe Console; `pub_gift_occasion=has_any:diwali` returns tagged listings. Verified via live WebFetch check. *(Note 2026-12-05: true for uploads before 2026-09-28. Later uploads may save plain text because the config path moved; and only the first value of each field is saved — see Known issues above.)*
 - [x] Backfill run; `unmapped-item-aspect-options.json` shows no new occasion/gift/recipient leakage — see 2026-09-05 update.
 
 **Update (2026-08-30):** Console listing-fields sync (the gap flagged in Day 2's 2026-08-27 update) is now fully closed — all 18 `occasion` values, all 18 `gift_occasion` values, and all 10 `recipient` values are entered in Console (mela-dev) via manual UI, matching `configListing.js` option values exactly. `occasion` now shows 20 options total (18 new + 2 legacy `diwali-festivals`/`gifting`, kept for backward compat). `recipient`'s Console scope was reconfirmed as Public/multi-enum (resolves the prior open question — Console state had changed since last checked on 2026-08-27). Remaining Day 1 gap is purely the inventory backfill (`single_file_classifier.py --enrich-only`) — without it no existing listings carry the new tag values regardless of schema/Console readiness.

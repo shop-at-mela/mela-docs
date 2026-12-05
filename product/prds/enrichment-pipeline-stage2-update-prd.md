@@ -12,6 +12,8 @@
 > **Relates to**: `ai-ready-product-discovery-prd.md` — that PRD defines the web-client Schema.org container; this PRD supplies the richer data it needs.
 > **Explicitly out of scope**: Stage 3B image alt text (vision model, deferred due to cost), Stage 3C FAQ generation (later phase).
 
+> **Update 2026-12-05:** title rules, new filter values, a regression eval suite and the next fix (structured aspects + upload bugs) are in **§11** at the end.
+
 ## Build Status Summary *(updated 2026-05-25)*
 
 | Layer | Item | Status |
@@ -33,7 +35,7 @@
 ### Current State
 Stage 2 (`create_enrichment_prompt`) outputs two fields per product:
 - `item_aspects` — pipe-delimited attribute string
-- `seo_title` — 60-80 char optimized title
+- `seo_title` — 60-80 char optimized title *(superseded 2026-12-05: max 120 chars, no minimum, product name first — see §11)*
 
 **Meta description** is generated at render-time in `ListingPageCoverPhoto.js` using a template:
 ```
@@ -281,3 +283,77 @@ const seoDescription = publicData.metaDescription
 - **Stage 4**: Google Merchant Center feed generation — separate initiative
 - **Clickstream feedback**: Using GA4 engagement data to re-enrich low-performing listings — post-launch
 - **Multilingual synonyms**: Hindi/regional language synonyms for India-side SEO — post-launch
+
+---
+
+## 11. Update 2026-12-05: product-name titles, new filter values, eval suite
+
+### Why
+Gully Labs' *GL001 Kulfi Pista* went live as **"Softy Leather Sneakers for Men UK6–UK12 Gully Labs"**. The product's name was gone, and "softy" (the brand's word for its leather) led the title. Root cause: the title formula had no slot for the product's own name, so the model filled the space with marketing words. Kulfi Badaam, Kesar and Pista ended up with near-identical titles that compete with each other.
+
+### What changed in `prompt_engine.py`
+| Area | Old | New |
+|---|---|---|
+| Title formula | `[Product Type] [Differentiator] [Gender] [Size] [Occasion] [Brand]` | `[Product Name] [Differentiator] [Product Type] [Gender/Recipient] [Size] [Occasion] [Brand]` |
+| Product name | No rule | Copied exactly (never translated or glossed). Internal codes (GL001), series numbers and gender words are stripped. Left out only when the name is generic. |
+| Title length | 60–80, later 80–120 | **Max 120, no minimum.** A short title is correct. No padding with mood or usage phrases. |
+| Brand trade terms | Used as the material ("Softy Leather") | Mapped to the plain material ("Leather") in the title and in aspects |
+| Glossing | Could gloss words inside a name | Applies only to craft, material and product-type words, never to names |
+| Meta description / synonyms | Name sometimes used by chance | Lead with brand + product name when one exists |
+| Allowed values | Kept only inside the prompt text | One list (`ASPECT_ENUMS`) used by both the prompt and the eval checks |
+
+### New filter values
+| Field | New value | Mapping rule |
+|---|---|---|
+| material | `leather` | Suede and nubuck count as leather. Fake/PU leather → `mixed_materials`. |
+| color | `red` | Burgundy and maroon → red |
+| color | `black` | — |
+| color | `brown` | Tan and chocolate → brown |
+
+Navy → `blue`. Orange, purple and gold have no value yet, so they are left out.
+- **Done:** added to `web-client/src/config/listing/defaultListing.js`.
+- **Owner to-do:** add all four in **Sharetribe Console** with these exact ids. The live site reads its filters from Console, not from the code file, so they won't appear for shoppers until this is done.
+
+### Eval suite (new)
+Lives next to the prompt in `classifier/evals/`. Every past prompt bug becomes a test case so it can't come back.
+- `cases/*.yaml` — one file per bug: the product input, why it broke, and what the output must (or must not) contain. 12 cases at start, taken from past fix commits.
+- `run_evals.py` — runs each case through the **real** prompt, model and parser several times; fails if any run fails.
+- `add_case.py` — creates a new case from a row in a classified CSV.
+- `tests/test_prompt_contract.py` — offline tests (no API) that check each past fix's rule is still in the prompt.
+- Old `evals/title_eval.py` removed (it kept its own copy of the rules, which had drifted).
+
+**Rule:** run `run_evals.py` and the offline tests before any prompt change is committed and before any `--enrich-only` re-run.
+
+### Results (2026-12-05)
+- Offline tests: 34/34 pass.
+- Live evals: **9/12 pass**. All three failures are aspect format errors, not titles.
+- Gully Labs dry run (117 products, no CSV written): no empty or duplicate titles, no "softy", none over 120 characters, no off-list values. **9 products still have aspect format errors.**
+
+### Known problems (not fixed yet)
+**A. The model breaks the aspect format.** Aspects are one long string: `Field|key: Label|code|benefit, Label2|code2|benefit2; Field2|key2: ...`. A `,` separates values; a `;` starts a new field. The model sometimes uses `;` between values, leaves a field empty, or puts a code from another field:
+- `Material|material: Leather|leather|..; Bamboo|bamboo|..` → Bamboo has no field name and is thrown away.
+- `Gift Occasion|gift_occasion: Birthday|birthday|..; General Gifting|general_gifting|..` → General Gifting is lost.
+- `Color|color: Burgundy|other_natural|Burgundy` → a material code saved as a color.
+- `Features|key_features:` → empty field.
+
+**B. The upload script keeps only the first value in each field.** `parseItemAspects()` in `product-listing-integration/scripts/lib/models/listing-model.js` takes the code from the first value only (`valueParts[1]`). Even a well-formed `Leather|leather|Upper, Bamboo|bamboo|Lining` saves only `leather`. So products only show up under their first material, occasion, gift occasion, etc.
+
+**C. The upload script can't find the filter list.** It reads `web-client/src/config/configListing.js`, which moved on 2026-09-28 (commit 6e9d37568); the GitHub fallback URL returns 404. So it skips checking values and saves multi-value fields as plain text (`"material":"leather"`) instead of a list. Listings uploaded since 2026-09-28 may not filter correctly — not yet checked on live listings.
+
+### Next fix (P0, before any Gully Labs re-upload)
+1. **Structured aspects output.** Ask the model for aspects as JSON (one list of values per field, codes limited to the allowed list per field). Our code then writes the `Item_Aspects` string, so separators can never be wrong. CSV format stays the same, so nothing downstream changes.
+2. **Upload script keeps every value.** Fix `parseItemAspects()` to read the code from every value, not just the first.
+3. **Upload script finds the filter list.** Point it at the moved config (or the shared value list) and fail loudly if it can't load it, instead of silently skipping checks.
+4. **Check live listings** uploaded since 2026-09-28 for plain-text multi-value fields; re-upload if needed.
+5. Re-run evals, then Gully Labs `--enrich-only` and re-upload. Confirm the live Kulfi Pista page shows its new title.
+
+### Acceptance criteria
+- [x] Title formula has a product-name slot; glossing excludes names; trade terms mapped to plain material
+- [x] Title max 120, no minimum
+- [x] `leather`, `red`, `black`, `brown` in the prompt and `defaultListing.js`
+- [ ] Same four values added in Sharetribe Console (owner)
+- [x] Eval suite + offline contract tests in place (34/34 offline)
+- [ ] Live evals 12/12 at 5 runs each (now 9/12 — blocked on fix 1)
+- [ ] Upload script keeps all values and validates against the real filter list (fixes 2–3)
+- [ ] Gully Labs re-enriched and re-uploaded; live Kulfi Pista title contains "Kulfi Pista"
+

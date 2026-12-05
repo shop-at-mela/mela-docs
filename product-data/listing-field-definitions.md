@@ -1,6 +1,8 @@
 # CSV Field Definitions - listing-fields-options.csv
 
 ## Overview
+> **⚠️ Out of date (2026-12-05):** this CSV is no longer the source of truth. What shoppers can filter on comes from **Sharetribe Console**. The values the classifier may use are in `ASPECT_ENUMS` in `classifier/prompt_engine.py`. Keep those two in sync (see `product/prds/enrichment-pipeline-stage2-update-prd.md` §11).
+
 The `listing-fields-options.csv` file serves as the **single source of truth** for all Sharetribe listing field definitions, options, and mapping rules. This unified approach replaces the previous JSON+CSV split.
 
 ## Field Definitions
