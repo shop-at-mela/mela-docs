@@ -176,6 +176,8 @@ Until Release 1 (2026-11-27), our own site named that old address as official. N
 **Requirements**
 - **R4-1 Turn off the Render copy of the site (owner, in Render).** `discoveronmela.onrender.com` serves every page with 200. Search Console lists it as a page that led Google to the socks listing. Fix: in Render, open the service's Settings, go to Custom Domains and set Render Subdomain to Disabled; requests to it then get a 404. No code change. Before switching, confirm that no login callback or webhook uses that hostname.
 - **R4-2 No trailing slash in canonicals.** `/categories/Fashion/` used to name itself canonical, so Google saw two versions of each page. `Page.js` now drops a trailing slash from every canonical and `og:url`, except the root `/`, and keeps the query string. `canonicalRoutePath` is unchanged, because analytics uses it.
+- **R4-4 Trailing-slash URLs redirect (added 2026-12-05).** A GET or HEAD request for a path ending in `/` (not the root) gets a 301 to the same path without it, with the query string kept. `/api`, `/.well-known` and `/static` are skipped, and a path such as `//evil.com/` is never redirected. Google recommends a redirect over a canonical tag alone. Built in `server/trailingSlash.js`.
+- **Category page 2: no change needed (checked 2026-12-05).** Category pages have no page 2: they show one fixed set of products and no page links, and the app ignores `?page=`. So `/categories/Fashion?page=2` is the same page as `/categories/Fashion`, and pointing its canonical there is correct. If category pages ever get real page links, each page should name itself as canonical.
 - **R4-3 The homepage canonical ignores query strings.** `/?ref=1` used to name itself canonical. The homepage now always declares `https://www.shopatmela.com/`.
 
 **Open question: Soft 404 (1,989 pages, last crawled 2026-12-01)**
@@ -193,6 +195,7 @@ Until Release 1 (2026-11-27), our own site named that old address as official. N
 - [x] AC-R4-2 *(unit tests and local server, 2026-12-04)*: `/categories/Fashion/`, `/gifts/` and `/brands/` declare canonicals without the trailing slash. `/` keeps its slash.
 - [x] AC-R4-3 *(unit test and local server, 2026-12-04)*: `/?ref=1` and `/?utm_source=x` declare `/` as canonical.
 - [x] AC-R4-4 *(local server, 2026-12-04)*: listing pages are unchanged. A slug URL returns 200 with its own canonical, and `/l/{id}` returns a 301.
+- [x] AC-R4-6 *(13 server unit tests and a local server, 2026-12-05)*: `/categories/Fashion/` → 301 `/categories/Fashion`; `/brands/?utm_source=x` → 301 `/brands?utm_source=x`; `/`, `/?ref=1` and `/robots.txt` → 200; `//evil.com/` → 404, not a redirect.
 - [ ] AC-R4-1 (owner): `curl -I https://discoveronmela.onrender.com/` returns 404.
 - [ ] AC-R4-5 (owner, around 2026-12-17): the socks listing has left the "Google chose different canonical" report, or the report has not grown.
 
@@ -246,6 +249,6 @@ After deploy (owner):
 | R2-3 | 🔲 Later | content work |
 | R3-1 to R3-6 | ✅ Deployed | web-client `484357b01`, merged and deployed by the owner. Production checked 2026-12-03: 2 sitemaps in the index; recent-pages returns 404 |
 | R4-1 | 🔲 Owner | turn off the Render subdomain |
-| R4-2, R4-3 | 🟡 Built, not merged | web-client `fix/canonical-leaks`. Client 213/213 suites, server 17/17 (2026-12-04); checked on a local server |
+| R4-2 to R4-4 | 🟡 On local main, not pushed | web-client `67069d638` (canonicals) and the trailing-slash 301 commit (2026-12-05). Client 213/213 suites, server 18/18; checked on a local server |
 | Soft 404 on old `/l/{id}` | 🔍 Investigating | see §3c |
 | §5 shipping P2.1 | ⛔ Won't do (v1) | pages link out, so not eligible for merchant listings (2026-11-28) |
