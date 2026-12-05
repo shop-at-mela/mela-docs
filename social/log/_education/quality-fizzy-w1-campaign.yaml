@@ -1,0 +1,82 @@
+---
+# METADATA
+brand: "(education, sourced from Fizzy Goblet)"
+brand_slug: quality-fizzy
+week: 1
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+format: carousel
+persona: Sarah
+category: trust_service
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: full   # education -> FULL lane
+hypothesis: "Testing angle #4 (claim-decoded) with Sarah lead on 'vegetable tanned leather': does a specific material-science mini-lesson (tree bark/plant extracts vs. chrome) out-save a generic 'handcrafted leather' claim?"
+gate_verdict: ship
+coaching_notes: "Sarah lead — leads with the claim-decoded hook, never with Indian heritage (her anti-signal per buyer-personas.md). Named cert/material specific (vegetable tanned vs. chrome tanned), not a vague 'eco-friendly' claim. Diaspora anchor: present as specificity/trust rather than a diaspora-situation hook — appropriate for Sarah's lane per visual-style-guide.md Diaspora Anchoring per-persona table. Topic alternates correctly from last week's cultural_education pick (craft-kantha, published 2026-11-28) back to trust_service."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null   # N/A — IG only, per education-topics.yaml platforms: [instagram] for quality-fizzy
+
+# CLAIM VERIFICATION (education-topics.yaml quality-fizzy: verify: true)
+claim_verification: >
+  "Vegetable tanned leather sole" is stated verbatim across multiple live Fizzy Goblet product
+  rows in Mela-scrapper-integrations/scrapper_csvs/fashion/classified_products_prod/
+  fizzygoblet_products_classified.csv (e.g. "A Glass Act : Juttis", "Balcony Breeze : Juttis",
+  "Bling Empire : Juttis", "Bouquet Toss : Juttis" — all list "Sole - Vegetable tanned leather
+  sole" in their Description field and carry the Item_Aspects tag
+  "Material|material: Other Natural Materials|other_natural|Vegetable tanned leather sole").
+  Cross-checked against shopify_brands.py brand_craft ("juttis stitched by hand in Mumbai") and
+  brand_story (hand-stitched juttis/kolhapuris/mules) — consistent. No single live listing was
+  individually re-opened for this specific claim (it is a brand-wide material fact repeated
+  across many SKUs, not a single-product claim), consistent with the craft-kantha precedent of
+  verifying a brand-level craft claim against shopify_brands.py + the CSV rather than requiring
+  a specific dev_listing_id destination (this topic has no product tile/payoff slide).
+
+# INSTAGRAM
+instagram:
+  submission_id: null
+  destination: "https://shopatmela.com/brands/fizzy-goblet?utm_source=instagram&utm_medium=social&utm_campaign=qualityfizzy_w1&utm_content=education"
+  caption: |
+    "Leather" on a label tells you almost nothing. Here's what actually separates a sole that lasts from one that doesn't.
+
+    Vegetable tanned leather is cured with tree bark and plant extracts instead of chrome chemicals. It takes longer, and it ages into the leather instead of cracking off it.
+
+    It's the sole on Fizzy Goblet's hand stitched juttis, confirmed on their own product listings, not a guess.
+
+    Discover Fizzy Goblet on Mela →
+    #VegetableTannedLeather #MaterialFacts #SustainableFootwear #FizzyGoblet #DiscoveredOnMela
+
+  slides:
+    - name: "Slide 1 — Hook (material facts title card)"
+      image_path: social/log/_education/quality-fizzy-w1/slide1-hook.png
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/d79064f3-5ea7-4c3f-931d-a0905ea1fca0.png
+      alt_text: Mela material facts card asking what vegetable tanned leather means, navy and cream typographic design
+      render_method: local HTML/CSS (hook-card.html template, re-copy edited for trust_service) -> headless Chromium screenshot, 1080x1080, no external image fetch, watermark baked in
+    - name: "Slide 2 — Myth vs fact (vegetable tanned leather)"
+      image_path: social/log/_education/quality-fizzy-w1/slide2-myth-fact.png
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/63821962-6aa9-49aa-973c-6d6214dc9b21.png
+      alt_text: "Mela myth versus fact card explaining vegetable tanned leather is cured with tree bark and plant extracts, not chrome chemicals, referencing Fizzy Goblet juttis"
+      render_method: local HTML/CSS (myth-vs-fact.html template) -> headless Chromium screenshot, 1080x1080, watermark baked in
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/fizzy-goblet
+  checks:
+    brand_story:
+      result: pass
+      note: Brand page live (200 OK), matches shopify_brands.py brand_story/brand_craft.
+  observations:
+    - theme: clean
+      severity: low
+      status: resolved
+      description: No new observations this run.
+      mitigation: ""
+
+# NOTES
+notes:
+  visual_system: "Education Visual System followed exactly — slide 1 is a hook/title card, never a product; no Blotato / AI imagery anywhere (100% local HTML/CSS render); routed as trust_service utility card (navy worn openly on slide 2), not the cultural_education documentary style."
+  reddit_leg: "Not required — education-topics.yaml lists quality-fizzy platforms: [instagram] only, no Reddit leg (unlike ship-01/pay-01/returns-01 which are dual-platform)."
+  phase_7b: "N/A — education/trust tile, no product listing to attach a scene to."

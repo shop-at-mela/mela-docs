@@ -133,7 +133,11 @@ topics:
     personas: [sarah, arun]
     source_brands: [fizzy-goblet]
     verify: true
-    status: backlog
+    status: used
+    week_used: 1  # automated staging run 2026-12-02, paired with Tarinika (jewelry_and_accessories) +
+                  # Kaunteya (home_and_kitchen) week batch; led by Sarah. Claim verified against
+                  # fizzygoblet_products_classified.csv Item_Aspects + shopify_brands.py brand_craft.
+                  # See social/log/_education/quality-fizzy-w1-campaign.yaml.
 
   # ---- Cultural education (craft heritage — VERIFY craft claims before publishing) ----
   - id: craft-juttis
