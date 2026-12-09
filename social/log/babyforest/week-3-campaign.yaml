@@ -1,0 +1,178 @@
+---
+# METADATA
+brand: Baby Forest
+brand_slug: babyforest
+week: 3
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval (automated staging run 2026-12-09)
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: carousel
+persona: Sarah
+category: baby_and_kids
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: full                 # ingredient/material claim (cold pressed, no parabens/sulfates/synthetic fragrance) -> FULL lane per pre-publish-gate.md Step 0
+hypothesis: "Angle 4 (claim decoded) with Sarah lead: does leading with specific ingredient facts (cold pressed, no parabens, no sulfates, no synthetic fragrance) out-save a vague 'natural baby care' hook?"
+gate_verdict: ship
+coaching_notes: "Diaspora anchor is intentionally light here (Sarah's anti-signal is leading with heritage per buyer-personas.md -- she wants ingredient proof, not a heritage story); the companion education tile (craft-ayurveda-baby, Priya lead) carries the situational/belonging layer instead. No persona or category fatigue (Sarah last led Vilvah 2026-11-27, different brand/category; baby_and_kids last confirmed was Ankid same date)."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# NOTES ON PRODUCT SELECTION
+# Baby Forest week-1 (CONFIRMED PUBLISHED 2026-11-11) used dev_listing_id 68e47a73-... (Narial Tailam
+# coconut oil) and 69f8ad55-... (Badami Sneh almond oil) -- both are within the 240-day cooldown and
+# were correctly EXCLUDED from this batch. (They also separately failed visual QC this run -- see
+# render_qc note below -- so they were double-disqualified, not just cooldown-blocked.)
+# Baby forest week-2 (status: staged, UNCONFIRMED) included Khilta Mukhra Baby Face Cream
+# (69f8ae54-...) under persona Priya. Since it was never confirmed-published it is not cooldown-blocked,
+# and this run independently re-selected it (it was the first product whose render passed visual QC
+# clean) under persona Sarah instead. Flagging the overlap transparently rather than silently reusing it.
+# Four other Baby Forest renders were attempted and REJECTED this run for garbled label text:
+# coconut oil (brand name + body copy garbled, two render attempts), almond oil (body copy garbled
+# after one re-render), and rash healing cream ("Beby" misspelling on the tube + inconsistent herb
+# count between tube/box). See render_qc note.
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not yet submitted to Blotato -- never call blotato_create_post this run
+  destination: https://shopatmela.com/brands/baby-forest?utm_source=instagram&utm_medium=social&utm_campaign=babyforest_w3&utm_content=product_carousel
+  caption: |
+    The ingredient label you actually read before buying baby skincare: cold pressed, not refined. No parabens. No synthetic fragrance.
+
+    Baby Forest formulates its newborn care range with Ayurvedic herbs and cold pressed oils, free from parabens, sulfates, and artificial fragrance. Every piece is made for delicate skin from the very first bath. Ships to the US.
+
+    Featured in this carousel:
+    • Khilta Mukhra Baby Face Cream
+    • Komal Shwaas Baby Vapour Rub
+    • Surya Kawach Baby Sunscreen Lotion SPF 30
+
+    Discover Baby Forest on Mela →
+
+    #ayurvedicbabycare #coldpressed #cleanbeauty #babyforest #desiabroad
+
+  products:
+    - name: Khilta Mukhra Baby Face Cream
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-0f2f8c7a-580f-40a7-9c85-8db197e9e741.jpg
+      watermarked_ig_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/c9657a8e-68e1-46ee-9b0f-c8ad97a05fbb.png
+      watermarked_pin_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/eb3a1e5b-c771-447a-b40b-b9400256c639.png
+      alt_text: Open jar of Baby Forest Khilta Mukhra baby face cream with shea butter and saffron on a cream nursery dresser with a saffron flower
+      price_usd: 10
+      dev_listing_id: 69f8ae54-09fd-4301-b4d6-fda390ca01e5
+      shopatmela_url: https://www.shopatmela.com/l/69f8ae54-09fd-4301-b4d6-fda390ca01e5
+      listing_verified: "2026-12-09 via direct curl to www.shopatmela.com/l/{id}: HTTP 200, InStock, name 'Baby Face Cream with Shea Butter Saffron and Almond Oil 50g for Baby Baby Forest', price $9.67 -> rounded to $10."
+      cooldown: "CLEAR (not confirmed-published anywhere) -- also appears in babyforest/week-2-campaign.yaml (status: staged, persona Priya, never scheduled/published); flagging the overlap, not cooldown-blocked."
+
+    - name: Komal Shwaas Baby Vapour Rub
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-678e0e65-9783-4c0f-be69-3c8bd274ba45.jpg
+      watermarked_ig_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/27fc47fa-78a2-4ff7-a807-fabb9797de6d.png
+      watermarked_pin_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/03ab3f3e-b11b-4bcb-b216-f4a4a0360b51.png
+      alt_text: Baby Forest Komal Shwaas vapour rub jar with copper lid on a wood nursery shelf with a cream knit blanket
+      price_usd: 7
+      dev_listing_id: 69f8ae82-5211-4851-b41a-0bccf5f295bc
+      shopatmela_url: https://www.shopatmela.com/l/69f8ae82-5211-4851-b41a-0bccf5f295bc
+      listing_verified: "2026-12-09 via direct curl: HTTP 200, InStock, name 'Natural Ayurvedic Baby Vapour Rub with Essential Oils 30gm Komal Shwaas Baby Forest', price $6.97 -> rounded to $7."
+      cooldown: "CLEAR -- new dev_listing_id, never used in any social/log/*/*.yaml."
+
+    - name: Surya Kawach Baby Sunscreen Lotion SPF 30
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-45cb756e-cbd2-406b-bd0e-ffcd1366b120.jpg
+      watermarked_ig_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/10af338a-7fb6-42d1-bb2e-ba28fb1038bd.png
+      watermarked_pin_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/d485ed5b-3bca-4207-9a72-4d24018824b0.png
+      alt_text: Baby Forest Surya Kawach SPF 30 baby sunscreen bottle on a sunlit nursery windowsill with a linen sun hat
+      price_usd: 13
+      dev_listing_id: 68e47a94-ac56-4de5-85fa-b94ef93b0467
+      shopatmela_url: https://www.shopatmela.com/l/68e47a94-ac56-4de5-85fa-b94ef93b0467
+      listing_verified: "2026-12-09 via direct curl: HTTP 200, InStock, name 'SPF 30 Ayurvedic Baby Sunscreen Lotion for Baby 100-200g UVA UVB Protection Baby Forest', price $12.37 -> rounded to $13."
+      cooldown: "CLEAR -- new dev_listing_id, never used in any social/log/*/*.yaml."
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Organic Indian Baby Clothes & Essentials   # was "Organic Baby Essentials" in category-routing.yaml; renamed per pinterest-playbook.md board copy table
+      board_id: "1103593152379723630"   # confirmed live via blotato_list_pinterest_boards 2026-12-09
+
+  pins:
+    - name: Khilta Mukhra Baby Face Cream
+      status: staged
+      submission_id: null
+      board_id: "1103593152379723630"
+      title: Ayurvedic Baby Face Cream with Shea Butter | Organic Indian Baby Skincare
+      description: Baby Forest's Khilta Mukhra face cream uses shea butter, saffron, and almond oil, cold pressed with no parabens or synthetic fragrance. Gentle daily care for delicate skin. Discovered on Mela.
+      alt_text: Open jar of Baby Forest Khilta Mukhra baby face cream with shea butter and saffron on a cream nursery dresser with a saffron flower
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/eb3a1e5b-c771-447a-b40b-b9400256c639.png
+      shopatmela_url: https://www.shopatmela.com/l/69f8ae54-09fd-4301-b4d6-fda390ca01e5
+      link: https://www.shopatmela.com/l/69f8ae54-09fd-4301-b4d6-fda390ca01e5?utm_source=pinterest&utm_medium=social&utm_campaign=babyforest_w3&utm_content=khilta_mukhra_face_cream
+
+    - name: Komal Shwaas Baby Vapour Rub
+      status: staged
+      submission_id: null
+      board_id: "1103593152379723630"
+      title: Ayurvedic Baby Vapour Rub | Natural Indian Baby Care
+      description: Baby Forest's Komal Shwaas vapour rub is formulated with Ayurvedic herbs and essential oils, cold pressed with no synthetic fragrance. Gentle comfort for little ones. Discovered on Mela.
+      alt_text: Baby Forest Komal Shwaas vapour rub jar with copper lid on a wood nursery shelf with a cream knit blanket
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/03ab3f3e-b11b-4bcb-b216-f4a4a0360b51.png
+      shopatmela_url: https://www.shopatmela.com/l/69f8ae82-5211-4851-b41a-0bccf5f295bc
+      link: https://www.shopatmela.com/l/69f8ae82-5211-4851-b41a-0bccf5f295bc?utm_source=pinterest&utm_medium=social&utm_campaign=babyforest_w3&utm_content=komal_shwaas_vapour_rub
+
+    - name: Surya Kawach Baby Sunscreen Lotion SPF 30
+      status: staged
+      submission_id: null
+      board_id: "1103593152379723630"
+      title: Ayurvedic Baby Sunscreen SPF 30 | Organic Indian Baby Skincare
+      description: Baby Forest's Surya Kawach SPF 30 sunscreen blends 7 Ayurvedic herbs and oils for natural UV protection, cold pressed with no synthetic fragrance. Discovered on Mela.
+      alt_text: Baby Forest Surya Kawach SPF 30 baby sunscreen bottle on a sunlit nursery windowsill with a linen sun hat
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/d485ed5b-3bca-4207-9a72-4d24018824b0.png
+      shopatmela_url: https://www.shopatmela.com/l/68e47a94-ac56-4de5-85fa-b94ef93b0467
+      link: https://www.shopatmela.com/l/68e47a94-ac56-4de5-85fa-b94ef93b0467?utm_source=pinterest&utm_medium=social&utm_campaign=babyforest_w3&utm_content=surya_kawach_sunscreen
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/baby-forest
+  checks:
+    brand_story:
+      result: pass
+      note: "Live brand page https://www.shopatmela.com/brands/baby-forest returns HTTP 200 (verified 2026-12-09); shopify_brands.py brand_story confirms Ayurvedic herbs + cold pressed oils, free from parabens/sulfates/artificial fragrance."
+    artisan_details:
+      result: pass
+      note: Ingredient claims cross-checked against each live listing's own meta description (all 3 state cold-pressed / specific named ingredients), not just the brand-level story.
+    cultural_context:
+      result: pass
+      note: Ayurvedic framing kept at the ingredient/product layer; no user-identity labeling.
+    aesthetic_match:
+      result: pass
+      note: Soft pastel nursery staging matches baby_and_kids visual_accent (safety, comfort, soft pastels) per category-routing.yaml.
+    product_findability:
+      result: pass
+      note: Product names listed in caption; destination is the brand page.
+    mobile_responsive:
+      result: tbd
+      note: Not rendered in a mobile viewport this run.
+  observations:
+    - theme: ""
+      severity: ""
+      status: ""
+      description: ""
+      mitigation: ""
+
+# NOTES
+notes:
+  category_note: "baby_and_kids category. Last confirmed baby_and_kids post was Ankid (2026-11-27, 12 days ago) -- clear of category_concentration's 3-post window; Baby Forest itself last confirmed-published 2026-11-11 (28 days ago, clear of brand_recency_days=7)."
+  copy_quality: No dashes used. No vague 'natural'/'eco-friendly' claim without a named ingredient fact, per Sarah's guardrail. No duties claim made (us_duties blank/unverified); no 'from India' claim made (us_ships_from unset) -- caption says only 'Ships to the US.'
+  shipping_clarity: "us_duties and us_ships_from are both unset in shopify_brands.py for Baby Forest -- caption deliberately omits any duty or ships-from-India claim, per the 'if data is missing, leave the shipping note out' rule."
+  product_diversity: "3 skincare formats (face cream, vapour rub, sunscreen) vs. week-1's 2 oils -- diversifies beyond the oil-bottle format that kept failing label-text QC this run."
+  team_feedback: ""
+  render_qc: >
+    6 Product Scene Placement renders were attempted to fill this 3-product carousel; only 3 passed.
+    REJECTED: Narial Tailam coconut oil (brand name rendered as "BASY TOREST" / "BABY FOREST" variants,
+    product name "Ceconet Oil", body copy gibberish -- failed on 2 render attempts, dropped).
+    Badami Sneh almond oil (title corrected on re-render but body copy still garbled -- "Ntle loves",
+    "Trotitionerly practiced", "Woprd Prensed Eetraction" -- dropped after 1 re-render per
+    pre-publish-gate.md Step 1 row 16). Komal Kawach rash healing cream ("Beby Rash Healing Cream"
+    misspelling on the tube plus an inconsistent herb count between tube/box copy -- dropped, not
+    re-rendered, time-boxed in favor of trying a different product). ACCEPTED: Khilta Mukhra face
+    cream, Komal Shwaas vapour rub, and Surya Kawach sunscreen all rendered with fully legible,
+    correct brand/product/body text on first or second attempt -- no garbling found on close
+    inspection of the downloaded PNGs.
+  watermark: "Composited locally via templates/photo-watermark.html + headless Chromium (subtle cream text, bottom-right, lifted above the caption bar) and hosted via blotato_create_presigned_upload_url. Both IG (1080x1080) and Pinterest (1000x1500) crops rendered from the same source image."

@@ -179,7 +179,11 @@ topics:
     personas: [sarah, priya]
     source_brands: [baby-forest, choosekind]
     verify: true
-    status: backlog
+    status: used
+    week_used: 1  # automated staging run 2026-12-09, paired with Baby Forest week-3 brand row; led by
+                  # Priya (so Sarah, leading the Baby Forest product tile, isn't doubled up). Claim
+                  # verified against shopify_brands.py Baby Forest brand_story + live listing meta
+                  # descriptions. See social/log/_education/craft-ayurveda-baby-w1-campaign.yaml.
 
   - id: craft-ayurveda-beauty
     type: cultural_education

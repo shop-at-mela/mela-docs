@@ -1,0 +1,161 @@
+---
+# METADATA
+brand: Needledust
+brand_slug: needledust
+week: 2
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval (automated staging run 2026-12-09)
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: carousel
+persona: Arun
+category: fashion
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: full                 # brand's first-ever CONFIRMED post -> FULL lane per pre-publish-gate.md Step 0 (week-1 draft below never shipped)
+hypothesis: "Angle 3 (how it's actually made) with Arun lead: does reframing bridal juttis as 'shoes you'll wear again' (modern, everyday-usable) out-save a once-a-year wedding-shoe framing?"
+gate_verdict: ship
+coaching_notes: "Diaspora anchor present (wedding-shoe-you-only-wear-once situation, not identity labeled). Arun persona repeats from the 2026-11-27 craft-kantha education post (2 of last 5 confirmed) -- logged, not blocking. Detail-critical pieces (fine beadwork/embroidery on all 3 juttis) were downloaded and eyeballed against the source photo description; no morph/hallucination found, but founder should still glance at the beadwork closeups before shipping per visual-scorecard.md Stage 0 morph gate for detail-critical products."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# NOTES ON PRIOR ATTEMPT
+# needledust/week-1-campaign.yaml (same 3 products, same persona/angle) was staged 2026-11-18 but
+# never scheduled: that session's sandbox blocked shopatmela.com/cdn.shopify.com/database.blotato.io,
+# so the renders shipped unwatermarked and undiffed against source. This session's egress allowed
+# shopatmela.com (direct listing verification) and database.blotato.io (render download + QC), so
+# this week-2 file completes that stuck attempt rather than re-picking fresh products. Flagging so
+# the founder can treat week-1 as superseded, not a second brand this batch.
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not yet submitted to Blotato -- never call blotato_create_post this run
+  destination: https://shopatmela.com/brands/needledust?utm_source=instagram&utm_medium=social&utm_campaign=needledust_w2&utm_content=product_carousel
+  caption: |
+    Wedding shoes you don't have to save for one day a year.
+
+    Needledust hand embroiders every pair in Delhi with zardozi, mirror work, and thread. Made for brides, wedding guests, and anyone who wants festive shoes they will actually wear again. Ships to the US.
+
+    Featured in this carousel:
+    • Akoya Jutti
+    • Persian Jaal Jutti
+    • Embroidered Velvet Flats
+
+    Discover Needledust on Mela →
+
+    #handmadejuttis #indianweddingshoes #artisanfootwear #desiabroad #diwaligifts
+
+  products:
+    - name: Akoya Jutti
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-41019441-00d3-4d1a-b560-c5fa10af0098.jpg
+      watermarked_ig_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/8af9a317-2ad0-46b8-948a-8e58157f2125.png
+      watermarked_pin_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/6b5087d7-74a1-45d3-a900-951d4c3000d0.png
+      alt_text: Multicolor hand embroidered pearl beaded jutti flats on warm marble with marigold flowers
+      price_usd: 65
+      dev_listing_id: 6ae5feb4-98fc-4585-9eb8-43f110967956
+      shopatmela_url: https://www.shopatmela.com/l/6ae5feb4-98fc-4585-9eb8-43f110967956
+      listing_verified: "2026-12-09 via direct curl to www.shopatmela.com/l/{id} (this session's egress allows shopatmela.com): HTTP 200, schema.org availability InStock, name 'Hand-Embroidered Jutti 36-41 Needledust', price $64.73 -> rounded to $65."
+      cooldown: "CLEAR -- new dev_listing_id, no prior confirmed (status:posted/scheduled/published) use in any social/log/*/*.yaml."
+
+    - name: Persian Jaal Jutti
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-bf6f6813-7fa8-41b9-b481-1085b5fa1128.jpg
+      watermarked_ig_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/9952c033-5b5f-4c53-885d-415884129af6.png
+      watermarked_pin_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/43e5520c-03c7-42e5-9344-9f7170709243.png
+      alt_text: Ivory hand embroidered jutti flats with crystal beading on a light wood console beside white ranunculus
+      price_usd: 73
+      dev_listing_id: 6ae5fecc-0e1f-49ab-aea7-4a3472c5c19c
+      shopatmela_url: https://www.shopatmela.com/l/6ae5fecc-0e1f-49ab-aea7-4a3472c5c19c
+      listing_verified: "2026-12-09 via direct curl: HTTP 200, InStock, name 'Persian Jaal Jutti 36-41 Needledust', price $72.29 -> rounded to $73."
+      cooldown: "CLEAR -- new dev_listing_id."
+
+    - name: Embroidered Velvet Flats
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-c03f6133-30c7-4ba1-8e5c-cef07c93ff1c.jpg
+      watermarked_ig_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/e5a0b325-d1c6-4673-abde-2bfd68d104cb.png
+      watermarked_pin_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/f2abf630-d73a-4be6-89c2-5e0f8ed6b940.png
+      alt_text: Maroon and gold velvet hand embroidered jutti flats on a wood dresser with a wrapped gift box and candle
+      price_usd: 84
+      dev_listing_id: 6ae5ff8f-1fca-49ac-ad0e-83f44992a900
+      shopatmela_url: https://www.shopatmela.com/l/6ae5ff8f-1fca-49ac-ad0e-83f44992a900
+      listing_verified: "2026-12-09 via direct curl: HTTP 200, InStock, name 'Embroidered Flats Multi Color 36-41 Needledust', price $83.10 -> rounded to $84."
+      cooldown: "CLEAR -- new dev_listing_id."
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Handmade Indian Juttis & Artisan Footwear
+      board_id: "1103593152379641541"   # confirmed live via blotato_list_pinterest_boards 2026-12-09
+
+  pins:
+    - name: Akoya Jutti
+      status: staged
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Hand Embroidered Pearl Jutti Flats | Handmade Indian Wedding Shoes
+      description: Needledust's Akoya jutti is hand embroidered with pearls and beadwork in Delhi. A festive flat made to wear again, not just once. Discovered on Mela.
+      alt_text: Multicolor hand embroidered pearl beaded jutti flats on warm marble with marigold flowers
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/6b5087d7-74a1-45d3-a900-951d4c3000d0.png
+      shopatmela_url: https://www.shopatmela.com/l/6ae5feb4-98fc-4585-9eb8-43f110967956
+      link: https://www.shopatmela.com/l/6ae5feb4-98fc-4585-9eb8-43f110967956?utm_source=pinterest&utm_medium=social&utm_campaign=needledust_w2&utm_content=akoya_jutti
+
+    - name: Persian Jaal Jutti
+      status: staged
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Persian Jaal Ivory Jutti Flats | Handmade Indian Wedding Shoes
+      description: Needledust's Ara jutti is hand embroidered in ivory with a Persian jaal pattern and crystal detail, made in Delhi. Discovered on Mela.
+      alt_text: Ivory hand embroidered jutti flats with crystal beading on a light wood console beside white ranunculus
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/43e5520c-03c7-42e5-9344-9f7170709243.png
+      shopatmela_url: https://www.shopatmela.com/l/6ae5fecc-0e1f-49ab-aea7-4a3472c5c19c
+      link: https://www.shopatmela.com/l/6ae5fecc-0e1f-49ab-aea7-4a3472c5c19c?utm_source=pinterest&utm_medium=social&utm_campaign=needledust_w2&utm_content=persian_jaal_jutti
+
+    - name: Embroidered Velvet Flats
+      status: staged
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Embroidered Velvet Jutti Flats | Handmade Indian Wedding Shoes
+      description: Needledust's velvet jutti flats are hand embroidered in Delhi with floral detail, perfect for festive gifting. Discovered on Mela.
+      alt_text: Maroon and gold velvet hand embroidered jutti flats on a wood dresser with a wrapped gift box and candle
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/f2abf630-d73a-4be6-89c2-5e0f8ed6b940.png
+      shopatmela_url: https://www.shopatmela.com/l/6ae5ff8f-1fca-49ac-ad0e-83f44992a900
+      link: https://www.shopatmela.com/l/6ae5ff8f-1fca-49ac-ad0e-83f44992a900?utm_source=pinterest&utm_medium=social&utm_campaign=needledust_w2&utm_content=embroidered_velvet_flats
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/needledust
+  checks:
+    brand_story:
+      result: pass
+      note: "Live brand page https://www.shopatmela.com/brands/needledust returns HTTP 200 (verified 2026-12-09); shopify_brands.py brand_story confirms hand embroidered leather juttis/mules/purses, zardozi/mirror work/thread, designed in Delhi."
+    artisan_details:
+      result: pass
+      note: Craft claim (hand embroidery, zardozi, mirror work, thread) is a brand-level claim from shopify_brands.py, not attributed to a specific SKU beyond what each listing's own description confirms (hand-embroidered / crystals / velvet embroidery).
+    cultural_context:
+      result: pass
+      note: Craft origin at product layer (Delhi artisans); no identity-labeling of the shopper.
+    aesthetic_match:
+      result: pass
+      note: Brand page framing (festive, wearable, modern) matches the carousel's "wear again" reframe.
+    product_findability:
+      result: pass
+      note: Product names listed in caption; destination is the brand page (collection carousel convention).
+    mobile_responsive:
+      result: tbd
+      note: Not rendered in a mobile viewport this run; low risk (same template as prior published brand pages).
+  observations:
+    - theme: ""
+      severity: ""
+      status: ""
+      description: ""
+      mitigation: ""
+
+# NOTES
+notes:
+  category_note: "Fashion category. Most recent confirmed fashion posts were Banjaaran/Suta (2026-11-11, 28 days ago) -- clear of category_concentration's 3-post window."
+  copy_quality: No dashes used. Brand-level craft claim verified via shopify_brands.py; no duties claim made (us_duties DDU); no 'ships from India' claim made (us_ships_from unset) -- caption says only 'Ships to the US.'
+  shipping_clarity: "us_duties: DDU (customer may owe duties at delivery) -- no duties-included claim made. us_ships_from: unset -- 'Ships to the US' only, no 'from India' add-on."
+  product_diversity: "Needledust's first confirmed-shipped post; 3 jutti/flat styles across pearl-beaded, crystal-jaal, and velvet-zardozi detailing."
+  team_feedback: ""
+  render_qc: "All 3 Product Scene Placement renders downloaded and visually diffed against the live listing photos/descriptions: no morph, no hallucinated parts, no color drift, no baked-in text. Fine beadwork/embroidery is detail-critical -- flagging per visual-scorecard.md Stage 0 for a founder eyeball before shipping, same as any jewelry-grade detail."
+  watermark: "Composited locally via templates/photo-watermark.html + headless Chromium (subtle cream text, bottom-right, lifted above the caption bar) and hosted via blotato_create_presigned_upload_url. Both IG (1080x1080) and Pinterest (1000x1500) crops rendered from the same source image."
