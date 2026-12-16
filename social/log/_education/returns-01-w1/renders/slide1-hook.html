@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mela — Shipping Timeline</title>
+<link rel="stylesheet" href="mela-kit.css">
+<style>
+  /* Trust/service utility card. Navy worn openly (this is a Mela utility,
+     not a product). Great as a standalone shipping/customs explainer. */
+  .card { justify-content: flex-start; padding: 7vmin 8.5vmin; }
+  .rule { margin: 2.8vmin 0 3vmin; }
+  .title { font-size: 5.6vmin; line-height: 1.08; color: var(--navy); margin: 1.5vmin 0 4.2vmin; }
+  .timeline { position: relative; }
+  .node {
+    position: relative;
+    padding-left: 6.5vmin;
+    padding-bottom: 3.5vmin;
+    border-left: 0.5vmin solid var(--cream-deep);
+  }
+  .node:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .node::before {
+    content: "";
+    position: absolute;
+    left: -1.5vmin; top: 0;
+    width: 2.5vmin; height: 2.5vmin;
+    border-radius: 50%;
+    background: var(--marigold);
+    border: 0.5vmin solid var(--cream);
+  }
+  .node .day {
+    font-family: var(--sans); font-weight: 700; color: var(--navy);
+    font-size: 2.3vmin; letter-spacing: 0.12vmin; text-transform: uppercase;
+  }
+  .node .step { font-size: 3.9vmin; color: var(--ink); margin: 0.5vmin 0; }
+  .node .note { font-family: var(--sans); font-size: 2.3vmin; color: var(--muted); line-height: 1.3; }
+  /* watermark sits under the last node on square; nudge it clear */
+  .watermark { bottom: 4.5vmin; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">Modern logistics</div>
+    <div class="rule"></div>
+    <h1 class="title">If it doesn't work out, here's what happens</h1>
+
+    <div class="timeline">
+      <!-- Mela is currently an AFFILIATE: buyers discover on Mela, then check out
+           on the brand's OWN site. Never imply Mela is the store or the shipper
+           (see visual-style-guide.md caption rules + memory: affiliate positioning). -->
+      <div class="node">
+        <div class="day">Before you buy</div>
+        <div class="step">Check the brand's own return policy</div>
+        <div class="note">Windows and rules vary by brand, same as shipping does.</div>
+      </div>
+      <div class="node">
+        <div class="day">If something's off</div>
+        <div class="step">You email the brand directly</div>
+        <div class="note">You're reaching the maker, not a call center script.</div>
+      </div>
+      <div class="node">
+        <div class="day">Sending it back</div>
+        <div class="step">Returns ship back to India</div>
+        <div class="note">Budget more time than a US return label takes.</div>
+      </div>
+      <div class="node">
+        <div class="day">Resolution</div>
+        <div class="step">Refund or exchange, the brand's call</div>
+        <div class="note">Mela discovers the brand. The brand handles what happens next.</div>
+      </div>
+    </div>
+
+    <div class="watermark">Discovered on <b>Mela</b></div>
+  </div>
+</body>
+</html>
