@@ -206,7 +206,10 @@ topics:
     personas: [arun, priya]
     source_brands: [nicobar, kaunteya]
     verify: true
-    status: backlog
+    status: used
+    week_used: 1  # automated staging run 2026-12-23, Arun lead; claim verified against shopify_brands.py
+                  # Nicobar + Kaunteya brand_story, and Nicobar's live brand page re-confirmed via
+                  # direct fetch. See social/log/_education/craft-modern-indian-w1-campaign.yaml.
 
   # ---- Added 2026-07-31: sourced via the topic-sourcing method below, to replenish the
   # backlog after craft-ayurveda-beauty's vilvah claim was found unverifiable (see above). ----
