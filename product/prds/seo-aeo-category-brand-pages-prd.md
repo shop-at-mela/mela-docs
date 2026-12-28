@@ -1,10 +1,10 @@
 # SEO & AEO — Category Pages + Brand Storefront Pages PRD
 
 **Document Owner:** Product / SEO Team  
-**Last Updated:** 2026-12-05  
-**Status:** Partial — Category pages shipped with SEO schema; brand pages have canonical slugs, Organization schema and their own meta; breadcrumbs and product lists on brand pages not yet built  
+**Last Updated:** 2026-12-22  
+**Status:** Partial — Category pages shipped with SEO schema; brand pages have canonical slugs, Organization schema and their own meta; breadcrumbs and product lists on brand pages not yet built. Shopper-question guide pages (§5C) and `/llms.txt` (§5D) added 2026-12-22; on 2026-12-23 both moved to their own PRDs (`guides-content-program-prd.md`, `llms-txt-prd.md`)  
 **Priority:** High — Organic acquisition foundation  
-**Related PRDs:** `brand-storefront-prd.md`, `brands-page-prd.md`, `technical/sitemap-prd.md`
+**Related PRDs:** `brand-storefront-prd.md`, `brands-page-prd.md`, `technical/sitemap-prd.md`, `international-shipping-transparency-prd.md` (source of the `brandUsShipping` data the guides list), `homepage-faq-geo-signals-prd.md`
 
 ## Build Status Summary *(updated 2026-09-25)*
 
@@ -28,6 +28,10 @@
 | Last-reviewed date (published/updated) on category pages | ✅ Shipped | Manually maintained "content last reviewed" date per category (`CATEGORY_CONTENT_LAST_UPDATED`), stored next to its copy and bumped by hand only when that copy changes (never derived from listing data). Passed to `Page`'s existing `published`/`updated` props → `article:published_time` / `article:modified_time`, plus a small visible "Last reviewed {date}" line in the header |
 | Author/Organization byline on category pages | ✅ Shipped | Visible "Curated by the Mela team" byline (in the FAQ accordion, not the header — see note below) + `author`/`publisher` reference to the global Organization entity `Page.js` already injects (`@id: ${marketplaceRootURL}#organization`). No named author persona, no new entity |
 | Google Rich Results Test passing | ⚠️ Not verified | Run after verifying schema output |
+| Shopper-question guide pages at `/guides/:guideSlug` (§5C) | ❌ Not built | Added 2026-12-22; built under `guides-content-program-prd.md` (Wave 1 directory guides) |
+| `/llms.txt` (§5D) | ❌ Not built | Live site returns 404 (checked 2026-12-22); specified in `llms-txt-prd.md` |
+
+> **2026-12-22 update:** An AgentFirst agent-readiness audit of shopatmela.com (50/100) asked ChatGPT (with web search) and Gemini (model knowledge only, no web search) five shopper questions without naming Mela. ChatGPT named Mela in 3 of 5, ranked first twice. Gemini named it in 0 of 5. Gemini's zero is expected: `robots.txt` blocked Google-Extended until the 2026-12-18 change (web-client `7fd9fa88b`, now deployed). ChatGPT missed two questions that Mela's own data can answer: "Indian jewelry brands under $200 that ship to the US with free shipping over a certain amount" and "Can I use my US credit card to buy directly from Indian brands, and is there a directory of ones that ship here?" The audit also found no `/llms.txt`. This update moves "buying guides" out of §13 future scope into §5C, and adds `/llms.txt` as §5D. The audit's contact-form, scheduler, chat and agent-endpoint fixes are deliberately not taken up: they score a lead-gen site, not a shopping directory, and an agent endpoint for the catalogue would make Mela easier to skip.
 
 > **2026-09-25 update:** A GEO (AI-answer-engine) audit of `/` and the `/categories/*` pages found gaps this PRD never specified: no published/last-updated date anywhere in the HTML and no authorship signal (byline or Person/Organization attribution). Added the two rows above, matching §7 checklist rows, and §9 acceptance criteria. The homepage's equivalent work is in `homepage-faq-geo-signals-prd.md`, which follows the date/authorship convention set here.
 >
@@ -366,6 +370,63 @@ Once the slug exists, add a canonical tag to `ProfilePage.js` for provider users
 **301 redirect from `/u/:id` → `/brands/:brandSlug`** for brand users (evaluate after canonical approach is validated).  
 **`sameAs` links** to brand's own website, Instagram — strengthens entity disambiguation in Google's Knowledge Graph.
 
+### 5C — Shopper-question guide pages (`/guides/:guideSlug`) *(added 2026-12-22)*
+
+> **2026-12-23:** these three guides are now Wave 1 directory guides in `guides-content-program-prd.md`, which owns the guides system (file format, data blocks, routes, freshness). This section stays as the content spec for the three guides. Where the two differ on the system (for example config-in-JS vs Markdown files), the guides PRD wins.
+
+**Why:** Category and brand pages answer "what is this brand / what's in this category". They don't answer the cross-brand questions shoppers type into ChatGPT and Google, such as "which Indian jewelry brands under $200 ship free to the US". Mela already holds the facts to answer them: each brand's `brandUsShipping` terms (duties, method, free-shipping threshold, ships-from, checked date) and live listing prices. A guide page turns those facts into one quotable answer with a list of brands.
+
+#### Must Have (P0)
+
+**Three launch guides.** Each H1 is the shopper's question in plain words. Slugs are final once published.
+
+| Slug | H1 (question) | Brand list shows |
+|------|---------------|------------------|
+| `/guides/indian-brands-that-ship-to-the-us` | Where can I buy independent Indian fashion and jewelry brands that ship to the US? | Every live brand with US shipping, grouped by category, with its US shipping line |
+| `/guides/indian-jewelry-under-200-us-shipping` | Which Indian jewelry brands under $200 ship to the US, and when is shipping free? | Jewelry brands with listings under $200, each with its free-shipping threshold (or "shipping shown at checkout") |
+| `/guides/buy-indian-brands-with-us-credit-card` | Can I use a US credit card to buy from Indian brands online? | Every live brand that ships to the US, with a short "you pay on the brand's own store" explanation |
+
+**Page structure (same order on every guide):**
+1. H1 = the question.
+2. A self-contained 40–60 word answer paragraph directly under the H1, written so it can be quoted alone.
+3. Visible "Last reviewed {date}" line and "Curated by the Mela team" byline, using the same hand-maintained date convention as category pages (§7). The date is bumped only when the copy changes.
+4. The brand list. Each row: brand name linking to `/brands/:slug` (an internal link, never straight to the brand's store), category, and the US shipping line built from `brandUsShipping` through the existing `src/util/brandShipping.js` helpers and en.json strings.
+5. Two or three follow-up Q&As (e.g. "Who pays US import duties?"), rendered visibly, not collapsed-only.
+
+**Data rules (the page must never say something Mela doesn't know):**
+- The brand list is built from live data at render time, never typed into the copy. A brand on `DELISTED_BRAND_SLUGS` or noindexed never appears.
+- "Duties included" or "no duties on delivery" is shown only when `brandUsShipping.duties === 'ddp'`. Missing, stale (older than `SHIPPING_STALE_AFTER_DAYS`) or malformed shipping data shows nothing, not a guess.
+- Free-shipping amounts come from `freeOverUsd` / `freeOverApprox` only, with "about" for approximate values, as on listing pages.
+- "Under $200" means the brand has at least one live listing priced under $200 in USD. Brands with none are left out of that guide.
+
+**SEO/AEO plumbing:**
+- Server-rendered. The H1, answer paragraph and brand list are in the raw HTML.
+- Self-referencing canonical, `index, follow`, unique `<title>` and meta description.
+- JSON-LD: `Article` (headline = H1, `author`/`publisher` → `{rootURL}#organization`, `datePublished`/`dateModified` from the reviewed date) + `ItemList` of the brands (each item → `/brands/:slug`) + `FAQPage` for the follow-up Q&As. No new Organization or Person entity.
+- Listed in `sitemap-default.xml`.
+- Reachable within two clicks of `/`: link from the homepage FAQ answers and the footer, and link each guide from the matching category page (the jewelry guide from the jewelry category, and so on).
+
+**Copy rules:** Plain words, no "curated marketplace" jargon. The guides may say purchases happen on the brand's own store (the rule against that wording applies to the homepage hero only). No claim about a brand's quality, authenticity or ranking that Mela hasn't checked; list order is alphabetical within a group unless a ranking rule is agreed.
+
+#### Should Have (P1)
+
+- **Fourth guide:** `/guides/south-asian-brands-us-duties-included` — "Which South Asian brands ship to the US with duties included?" Built only if at least 3 live brands have `duties === 'ddp'`; otherwise the page would be thin.
+- `guide_view` and `guide_brand_click` analytics events (see §10).
+
+#### Won't do now
+
+- A blog, CMS, or programmatic guide matrix (age × category × price). Revisit once the three guides have 60+ days of Search Console data.
+- Guides for questions where Mela has no data of its own (sizing, returns policies per brand).
+
+#### Open questions for dev
+
+- Listing prices are not stored per brand today (the brand page shows listings, not a computed range). The "under $200" guide needs a per-brand query or a value cached at sitemap-build time. Pick the approach that stays inside the Sharetribe rate limit (see the per-brand caching lesson from `brand-pages-speed-prd.md`).
+- Config shape: proposed `src/config/configGuides.js` holding slug, H1, answer paragraph, follow-up Q&As, reviewed date and a brand-filter function, mirroring how `CATEGORY_CONTENT` keeps copy next to its date.
+
+### 5D — `/llms.txt` *(added 2026-12-22, moved 2026-12-23)*
+
+Moved to `llms-txt-prd.md`, which holds the strategy (what the evidence says about llms.txt, what Mela is betting), the content spec, requirements and acceptance criteria.
+
 ---
 
 ## 6. URL & Slug Strategy
@@ -418,6 +479,8 @@ Target queries where Mela should appear as the authoritative answer:
 | Country of origin, founding date | Brand storefront | `Organization` fields | P1 |
 | `sameAs` links to brand's own site | Brand storefront | `Organization.sameAs` | P2 |
 | Descriptive `about` text (1–3 sentences) | All pages | `description` field | P0 |
+| Shopper-question guide pages (§5C) — H1 is the question, 40–60 word answer first | `/guides/:guideSlug` | `Article` + `ItemList` + `FAQPage` | P0 |
+| `/llms.txt` site summary with key pages and live brands (§5D) | Site root | n/a (plain Markdown) | P0 |
 
 ### Content Writing Guidelines for AEO
 
@@ -629,6 +692,20 @@ The layout is fully specified in `brand-storefront-prd.md`. SEO/AEO additions:
 - [ ] Google Rich Results Test passes for Organization schema on at least one brand page.
 - [ ] Invalid/unknown `brandSlug` returns 404 (not an empty product grid).
 
+### Guide Pages + `/llms.txt` *(added 2026-12-22)*
+
+- [ ] The three §5C guides return 200 with `index, follow` and a self-referencing canonical; an unknown `/guides/:slug` returns 404.
+- [ ] On each guide, the raw server HTML (no JavaScript) contains the H1 question, the 40–60 word answer paragraph and every brand in the list.
+- [ ] Each guide shows a visible "Last reviewed {date}" line and "Curated by the Mela team" byline, and emits `article:published_time` / `article:modified_time` from the hand-maintained date.
+- [ ] Each guide's JSON-LD has an `Article` (author/publisher → `{rootURL}#organization`), an `ItemList` whose items link to `/brands/:slug`, and a `FAQPage` matching the visible Q&As; no new Organization or Person entity.
+- [ ] A brand added to `DELISTED_BRAND_SLUGS` disappears from every guide and from `/llms.txt` with no other change (unit test).
+- [ ] "Duties included" appears for a brand only when `brandUsShipping.duties === 'ddp'`; missing or stale shipping data renders no shipping claim (unit test).
+- [ ] The jewelry guide lists only jewelry brands with at least one live listing under $200 USD, each with its free-shipping threshold or "shipping shown at checkout".
+- [ ] Brand rows link to `/brands/:slug`, not to brand stores.
+- [ ] All guide URLs are in `sitemap-default.xml`, and each is reachable within two clicks of `/` (homepage FAQ or footer link).
+- [ ] `/llms.txt` returns 200 `text/plain`, starts with `# Mela`, uses the live root URL (not `my.marketplace.com`), lists the key pages and every live brand, and lists no private route (`/saved`, `/login`, `/signup`, `/api/`).
+- [ ] Re-run the AgentFirst audit (or the same five questions by hand in ChatGPT with search) 60 days after the guides ship and record the result here.
+
 ---
 
 ## 10. Success Metrics & Measurement
@@ -648,6 +725,7 @@ The layout is fully specified in `brand-storefront-prd.md`. SEO/AEO additions:
 
 - Track referrer `perplexity.ai`, `bing.com/search` (ChatGPT), `bard.google.com` in analytics.
 - Set up Google Search Console rich result monitoring for BreadcrumbList and FAQPage.
+- **Guide pages (§5C):** baseline from the 2026-12-22 AgentFirst audit: ChatGPT named Mela in 3 of 5 shopper questions, Gemini in 0 of 5. Target: ChatGPT names Mela for the jewelry-under-$200 and US-credit-card questions within 60 days of the guides shipping; Gemini mentions start once Google-Extended has recrawled (months, not weeks). Track Search Console impressions per `/guides/*` URL.
 - Monitor Google Knowledge Panel creation for top 3 brands (Masilo, Baby Forest, etc.) — indicates entity disambiguation success.
 
 ### Analytics Events to Track
@@ -659,6 +737,8 @@ The layout is fully specified in `brand-storefront-prd.md`. SEO/AEO additions:
 | `subcategory_click` | Click on subcategory pill | `{ from_category, to_category }` |
 | `brand_card_click` | Click brand card on category page | `{ brand_slug, source_category }` |
 | `faq_expand` | Open FAQ accordion item | `{ page_type, question_index }` |
+| `guide_view` | Guide page mount (§5C, P1) | `{ guide_slug, brand_count }` |
+| `guide_brand_click` | Click a brand row on a guide (§5C, P1) | `{ guide_slug, brand_slug, position }` |
 
 ---
 
@@ -705,7 +785,7 @@ This PRD defines the **page content and SEO requirements**. The `technical/sitem
 ## 13. Out of Scope / Future Considerations
 
 - **CMS-driven category editorial copy** — Phase 2; start with config-driven copy.
-- **Category-level blog posts / buying guides** — High AEO value, but requires content team capacity.
+- **Category-level blog posts / buying guides** — Three data-driven guides moved into scope as §5C on 2026-12-22. A blog or CMS stays out of scope.
 - **Brand comparison pages** (e.g., `/compare/masilo-vs-baby-forest`) — Future; powerful SEO/AEO target.
 - **Programmatic SEO pages** (age-group × category × certification matrix) — e.g., `/categories/baby-clothing/newborn/organic` — Very high volume potential; evaluate after Phase 1 performance data.
 - **`/u/:id` → `/brands/:brandSlug` 301 redirect** — P2; implement after canonical tag approach is validated in Search Console.
