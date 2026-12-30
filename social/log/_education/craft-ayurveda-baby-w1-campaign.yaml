@@ -1,0 +1,93 @@
+---
+# METADATA
+brand: null   # education content, brand-agnostic but thematically paired with this week's Baby Forest row
+brand_slug: _education
+week: 1
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval (automated staging run 2026-12-09)
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+format: carousel
+persona: Priya
+category: cultural_education   # education content type, not a Mela catalog category
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: full                 # education -> FULL lane per pre-publish-gate.md Step 0
+hypothesis: "Angle 3 (how it's actually made) living-culture teardown with Priya lead: does reframing a familiar ritual (baby oil massage) as 'ingredient logic, not folklore' earn more saves than a heritage-nostalgia frame?"
+gate_verdict: ship
+coaching_notes: "Diaspora anchor present (a ritual the shopper's own mother/mother-in-law likely did, named as a situation not an ethnicity). Living-culture framing honored: contemporary_angle leads ('not folklore... ingredient logic holds up now'), no '500-year-old tradition' language. Priya persona chosen (topic's persona list is [sarah, priya]) specifically so Sarah isn't doubled up with this week's Baby Forest product tile."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# TOPIC SELECTION (education-topics.yaml)
+topic_id: craft-ayurveda-baby
+topic_type: cultural_education
+selection_score: "+2 type alternates from last staged topic (quality-fizzy, trust_service, in the pending week-of-2026-12-02 batch) -- this run continues the cultural_education <-> trust_service alternation regardless of that batch's approval status; +2 source_brands overlaps this week's product brand (Baby Forest); +1 not used in the last 4 weeks (status was backlog, never used). Alternative candidates considered: craft-handloom, craft-ayurveda-beauty, craft-modern-indian -- all scored the same on the formula (no brand overlap for any of them), so craft-ayurveda-baby was picked for the direct Baby Forest pairing."
+verification: "contemporary_angle and ingredient claims (cold pressed, no parabens/sulfates/synthetic fragrance, Ayurvedic herbs) verified against shopify_brands.py Baby Forest brand_story (higher-trust source per education-topics.yaml replenishment method) AND cross-checked against the live listing meta descriptions for the 3 Baby Forest products pinned to this week's product tile (babyforest/week-3-campaign.yaml) -- both sources agree."
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not yet submitted to Blotato -- never call blotato_create_post this run
+  destination: https://shopatmela.com/brands/baby-forest?utm_source=instagram&utm_medium=social&utm_campaign=babyforest_w3&utm_content=education
+  caption: |
+    The baby oil ritual your mom never explained. Not folklore. Formulated science.
+
+    Cold pressed, not refined. A single press keeps what heat processing strips out. No parabens, sulfates, or synthetic fragrance, just the plant extract itself. Ayurvedic herbs are chosen for a specific skin need, not a vague "natural" label. Modern baby brands formulate around it now.
+
+    See it in Baby Forest's Ayurvedic baby care, discovered on Mela →
+
+    #ayurvedicbabycare #coldpressed #cleanbeauty #desiabroad #babycareindia
+
+  slides:
+    - slide: 1
+      type: hook_card
+      template: hook-card.html
+      headline: "The baby oil ritual your mom never explained."
+      subline: "Not folklore. Formulated science."
+      image_path: social/log/_education/craft-ayurveda-baby-w1-slide1-hook.png
+      alt_text: Text card reading "The baby oil ritual your mom never explained, not folklore, formulated science" on a cream background with the Mela watermark
+
+    - slide: 2
+      type: teaching_card
+      template: teaching-card.html
+      headline: "The ingredient logic behind the ritual"
+      steps:
+        - "Cold pressed, not refined. A single press keeps what heat processing strips out."
+        - "No parabens, sulfates, or synthetic fragrance. Just the plant extract itself."
+        - "Ayurvedic herbs are chosen for a specific skin need, not a vague \"natural\" label."
+        - "Modern baby brands formulate around it now. The ritual, standardized for today."
+      image_path: social/log/_education/craft-ayurveda-baby-w1-slide2-teaching.png
+      alt_text: Four-step teaching card titled "the ingredient logic behind the ritual" explaining cold pressing, no parabens or sulfates, targeted Ayurvedic herbs, and modern formulation, on a cream background with the Mela watermark
+
+    - slide: 3
+      type: payoff_card
+      status: dropped
+      note: "A payoff-card.html slide was drafted (real Baby Forest coconut-oil photo + 'Made this way by Baby Forest' caption band) but the product photo is hosted on sharetribe.imgix.net, which this session's egress blocks from headless Chromium, so the composited image rendered with a broken/blank photo. Dropped rather than ship a broken slide; the payoff is carried in the caption text instead (\"See it in Baby Forest's Ayurvedic baby care\") and visually by this week's companion Baby Forest product tile."
+
+  reddit_leg:
+    required: false
+    note: "education-topics.yaml lists platforms: [instagram] only for craft-ayurveda-baby -- no dual-platform/Reddit leg required (unlike pay-01 or sizing-01, which are [instagram, reddit])."
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/baby-forest
+  checks:
+    cultural_context:
+      result: pass
+      note: Living-culture framing honored throughout (contemporary_angle leads both slides and the caption); no museum-relic or "ancient tradition" language.
+    brand_story:
+      result: pass
+      note: Destination brand page verified live 2026-12-09; claims match shopify_brands.py brand_story.
+  observations:
+    - theme: ""
+      severity: ""
+      status: ""
+      description: ""
+      mitigation: ""
+
+# NOTES
+notes:
+  visual_system: "Built via the Education Visual System (HTML/CSS -> PNG, mela-docs/social/templates/), NOT Product Scene Placement. Slide 1 is a hook, never a product, per visual-style-guide.md. Rendered 1080x1080 via local headless Chromium (/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --headless --no-sandbox --screenshot)."
+  copy_quality: No dashes used. No "500-year-old" or museum framing. Claim verified against shopify_brands.py (higher-trust source) before publishing, per education-topics.yaml replenishment method.
+  education_topics_yaml_update: "craft-ayurveda-baby marked status: used, week_used: 1, in social/education-topics.yaml this run; no other fields in that file were edited."
