@@ -1,0 +1,149 @@
+---
+# METADATA
+brand: Tarinika
+brand_slug: tarinika
+week: 5
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Priya
+category: jewelry_and_accessories
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: fast                 # vetted brand (4 prior confirmed posts, last published 2026-11-20) + real photo (Blotato Product Scene Placement) + verified-OPEN listings
+hypothesis: "Angle 5 (occasion-in-America), Priya lead: does a wedding-season 'outfit is ready, jewelry finishes it' situation hook out-save a Diwali-specific hook now that Diwali itself has passed for the season?"
+gate_verdict: ship   # all hard-fail rows clear; fine-motif render (row 9/10) flagged for founder eyeball below, not blocked — see coaching_notes
+coaching_notes: "Priya lead, occasion-first (Indian wedding season, which runs through winter), no traditional/ethnic/Bollywood/costume language. Diaspora anchor is the situation (outfit picked, jewelry still missing), not identity. Brand recency: Tarinika last published 2026-11-20 (12 days ago) — clears the 7-day brand_recency_days threshold but it is a fairly quick rotation back to the same brand; flagging for transparency, not a defect. FLAG — fine-motif founder eyeball: all 3 renders (Ganesha bracelet, peacock-pendant necklace, Lakshmi-motif necklace) are detailed antique-gold pieces per visual-scorecard.md Stage 0's morph gate. This cloud sandbox can reach database.blotato.io and shopatmela.com but NOT cdn.shopify.com (session network policy), so I viewed every rendered pixel directly (no garbling, no extra/missing parts, watermark legible) but could NOT diff the renders against Tarinika's original source photos pixel-for-pixel. Recommend a quick founder glance at the 3 renders against tarinika.com's own listing photos before this ships, per the standing fine-motif rule."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# COOLDOWN / RECENCY (checked against log/tarinika/week-1,2,3,4-campaign.yaml)
+cooldown_check: >
+  Brand recency: clear (12 days since last confirmed publish 2026-11-20, > 7-day threshold).
+  Product cooldown: clear — all 3 dev_listing_ids below (6a585582-28b3-4709-b880-db6562eced7c,
+  6a585587-b598-4d07-8c69-207b1b9f157e, 6a585604-2008-4232-982d-fadab733f4ba) never appear in
+  any of week-1/2/3/4's instagram.products or pinterest.pins. Category concentration: clear —
+  last 3 confirmed posts by category (most recent first) are beauty_and_wellness (Vilvah,
+  2026-11-27), baby_and_kids (Ankid, 2026-11-27), jewelry_and_accessories (Tarinika, 2026-11-20)
+  — adding jewelry_and_accessories again this week does not create 3-consecutive.
+
+# INSTAGRAM
+instagram:
+  submission_id: null
+  destination: "https://shopatmela.com/brands/tarinika?utm_source=instagram&utm_medium=social&utm_campaign=tarinika_w5&utm_content=collection_carousel"
+  caption: |
+    Indian wedding season runs straight through winter here. The outfit is picked. The jewelry is what finishes it.
+
+    Tarinika's goldsmiths hand finish each piece in antique gold plating, from a beaded Lakshmi motif necklace set to a Ganesha bangle with carved dancing figures. Pieces built to sit with a kurta or a blazer, not just a bridal lehenga.
+
+    Featured in this carousel:
+    • Aadhira Antique Black Beads Necklace Set
+    • Aadhira Antique Ganesha Bracelet
+    • Aarvika Antique Necklace Set
+
+    Ships to the US from Tarinika.
+
+    Discover Tarinika on Mela →
+    #Tarinika #AntiqueGoldJewelry #IndianWeddingSeason #FestiveJewelry #DiscoveredOnMela
+
+  products:
+    - name: Aadhira Antique Black Beads Necklace Set
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-18fdc540-b36f-4480-adbb-5d4eb20fa35c.jpg
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/16592b1e-7827-44fa-a631-025e62919828.png
+      blotato_design_id: af14f794-4c68-4550-a0a9-cc8078eca6d0
+      alt_text: Antique gold necklace and earring set with black beads and Lakshmi motifs on a cream linen surface with marigold petals
+      price_usd: 45
+      dev_listing_id: 6a585582-28b3-4709-b880-db6562eced7c
+      shopatmela_url: https://www.shopatmela.com/l/6a585582-28b3-4709-b880-db6562eced7c
+      listing_verified: "200 OK 2026-12-02, meta description matches product"
+
+    - name: Aadhira Antique Ganesha Bracelet
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-7f5e775a-0494-4f24-ac67-5c5397a05237.jpg
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/a87fea39-9b2d-456f-bcb5-e125a2f5904b.png
+      blotato_design_id: 33d5b866-8737-479e-8dec-35139842474c
+      alt_text: Antique gold cuff bracelet with a carved Ganesha motif and red stone accents on a wooden tray
+      price_usd: 60
+      dev_listing_id: 6a585587-b598-4d07-8c69-207b1b9f157e
+      shopatmela_url: https://www.shopatmela.com/l/6a585587-b598-4d07-8c69-207b1b9f157e
+      listing_verified: "200 OK 2026-12-02, meta description matches product"
+
+    - name: Aarvika Antique Necklace Set
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-89bfd104-620e-4f64-b955-b0ef6fa1eb9c.jpg
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/16f76669-eaf8-4fb7-a9cc-ab5219f36aab.png
+      blotato_design_id: 12abf332-659f-4dd9-a778-af4a722b5398
+      alt_text: Antique gold peacock pendant necklace and earring set with white, red and green stones on a wooden jewelry stand
+      price_usd: 45
+      dev_listing_id: 6a585604-2008-4232-982d-fadab733f4ba
+      shopatmela_url: https://www.shopatmela.com/l/6a585604-2008-4232-982d-fadab733f4ba
+      listing_verified: "200 OK 2026-12-02, meta description matches product"
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Indian Gift Ideas & Festive Occasions
+      board_id: "1103593152379723628"
+
+  pins:
+    - name: Aadhira Antique Black Beads Necklace Set
+      status: excluded   # staged only — not submitted this run (never call blotato_create_post)
+      board_id: "1103593152379723628"
+      title: Antique Gold Necklace Set with Black Beads | Indian Lakshmi Motif Jewelry
+      description: Tarinika's Aadhira necklace set pairs classic black beads with hand finished Lakshmi motifs in antique gold plating. A festive jewelry pick for wedding season or any celebration. Discovered on Mela.
+      alt_text: Antique gold necklace and earring set with black beads and Lakshmi motifs on a cream linen surface with marigold petals
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/16592b1e-7827-44fa-a631-025e62919828.png
+      shopatmela_url: https://www.shopatmela.com/l/6a585582-28b3-4709-b880-db6562eced7c
+      link: "https://www.shopatmela.com/l/6a585582-28b3-4709-b880-db6562eced7c?utm_source=pinterest&utm_medium=social&utm_campaign=tarinika_w5&utm_content=aadhira_black_beads_necklace_set"
+
+    - name: Aadhira Antique Ganesha Bracelet
+      status: excluded
+      board_id: "1103593152379723628"
+      title: Antique Gold Ganesha Bangle | Handcrafted Indian Jewelry
+      description: Tarinika's Ganesha bangle is hand finished in antique gold plating with radiant red stone accents. A meaningful festive jewelry pick, made by Indian goldsmiths. Discovered on Mela.
+      alt_text: Antique gold cuff bracelet with a carved Ganesha motif and red stone accents on a wooden tray
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/a87fea39-9b2d-456f-bcb5-e125a2f5904b.png
+      shopatmela_url: https://www.shopatmela.com/l/6a585587-b598-4d07-8c69-207b1b9f157e
+      link: "https://www.shopatmela.com/l/6a585587-b598-4d07-8c69-207b1b9f157e?utm_source=pinterest&utm_medium=social&utm_campaign=tarinika_w5&utm_content=aadhira_ganesha_bracelet"
+
+    - name: Aarvika Antique Necklace Set
+      status: excluded
+      board_id: "1103593152379723628"
+      title: Antique Gold Peacock Necklace Set | Indian Festive Jewelry
+      description: Tarinika's Aarvika necklace and earring set features white, red and green stones on an antique gold peacock motif. Handcrafted for weddings and festive occasions. Discovered on Mela.
+      alt_text: Antique gold peacock pendant necklace and earring set with white, red and green stones on a wooden jewelry stand
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/16f76669-eaf8-4fb7-a9cc-ab5219f36aab.png
+      shopatmela_url: https://www.shopatmela.com/l/6a585604-2008-4232-982d-fadab733f4ba
+      link: "https://www.shopatmela.com/l/6a585604-2008-4232-982d-fadab733f4ba?utm_source=pinterest&utm_medium=social&utm_campaign=tarinika_w5&utm_content=aarvika_antique_necklace_set"
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/tarinika
+  checks:
+    brand_story:
+      result: pass
+      note: Brand page JSON-LD matches shopify_brands.py brand_story verbatim; live, 200 OK.
+    artisan_details:
+      result: pass
+      note: Goldsmith/antique-gold-plating craft detail visible on brand page and per-listing.
+    product_findability:
+      result: pass
+      note: Pinterest pins link directly to each product's own listing; IG links to brand page.
+    mobile_responsive:
+      result: tbd
+      note: Not checked this run (no browser rendering tool available in this sandbox).
+  observations:
+    - theme: clean
+      severity: low
+      status: resolved
+      description: No new observations this run.
+      mitigation: ""
+
+# NOTES
+notes:
+  price_conversion: "CSV already carries USD prices for Tarinika (no INR conversion needed)."
+  shipping_note: "Tarinika is DDU (duties not prepaid) per shopify_brands.py — no duty claim made in caption per pre-publish-gate copy rule."
+  network_gap: "This cloud session's network policy allows shopatmela.com and database.blotato.io but not cdn.shopify.com — Blotato's own servers fetched the source photos fine (all 3 renders succeeded), but I could not download the ORIGINAL cdn.shopify.com source photos myself to pixel-diff against the renders. Flagged in coaching_notes above; not a content defect."
+  phase_7b: "NOT RUN — needs Sharetribe Integration API creds unavailable in this cloud session, per standing guardrail. Run locally after founder approval."

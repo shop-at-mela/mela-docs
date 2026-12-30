@@ -1,0 +1,157 @@
+---
+# METADATA
+brand: Kaunteya
+brand_slug: kaunteya
+week: 5
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Arun
+category: home_and_kitchen
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: fast                 # vetted brand (4 prior confirmed posts, last published 2026-11-11) + real photo (Blotato Product Scene Placement) + verified-OPEN listings
+hypothesis: "Angle 3 (how-it's-made / modern-design discovery), Arun lead: does a 'the good dishes you'd actually use' accessibility hook out-save a pure craft-heritage-first framing?"
+gate_verdict: ship   # all hard-fail rows clear; fine-motif render flagged for founder eyeball below, not blocked
+coaching_notes: "Arun lead — modern, accessible framing ('no backstory required to want to use the good dishes'), no assumption of prior cultural knowledge, craft explained plainly (hand painted, 24-karat gold, three firings). Brand recency: Kaunteya last published 2026-11-11 (21 days ago) — clear. FLAG — fine-motif founder eyeball: all 3 renders (Byah teapot's painted procession scene, Jyamiti charger's geometric lattice, Shakti mugs' painted figures) are detail-critical hand-painted bone china per visual-scorecard.md Stage 0's morph gate. Same network gap as Tarinika below — viewed every rendered pixel directly (legible, no garbling, watermark clear) but could not diff against Kaunteya's original cdn.shopify.com source photos (blocked in this sandbox). Recommend a founder glance before shipping."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# COOLDOWN / RECENCY (checked against log/kaunteya/week-1,2,3,4-campaign.yaml)
+cooldown_check: >
+  Brand recency: clear (21 days since last confirmed publish 2026-11-11, > 7-day threshold).
+  Product cooldown: clear — dev_listing_id 6a5cd6f4-8bd7-4701-b761-f735d71859c7 (Byah Tea Pot)
+  and 6a5cdc34-ae47-4080-9856-252b673e987e (Jyamiti Charger Plate) never appear in week-1/2/3/4.
+  DATA-QUALITY FLAG: dev_listing_id 6a5cd8af-b1d6-4913-8963-cd3bc2502fd9 appears TWICE in
+  kaunteya_products_classified.csv — once as "Classic Gift Set - Pichwai Pink Cookie Plate and 2
+  Pink Mugs" and once as "Classic Gift Set Shakti- Mini Tea Mugs Green (Set Of 6)". Resolved via
+  the LIVE listing page (https://www.shopatmela.com/l/6a5cd8af-...), whose meta description
+  confirms it actually resolves to the Shakti mini tea mugs — used that product, not the Pichwai
+  one, and did not use this ID for anything else. Flagging for the founder/dev backlog as another
+  instance of the known CSV Dev_Listing_ID drift issue (see project_listing_id_drift_bug).
+  Category concentration: clear — last 3 confirmed posts by category (most recent first) are
+  jewelry_and_accessories (Tarinika, this batch), beauty_and_wellness (Vilvah, 2026-11-27),
+  baby_and_kids (Ankid, 2026-11-27) — home_and_kitchen has not appeared recently.
+
+# INSTAGRAM
+instagram:
+  submission_id: null
+  destination: "https://shopatmela.com/brands/kaunteya?utm_source=instagram&utm_medium=social&utm_campaign=kaunteya_w5&utm_content=collection_carousel"
+  caption: |
+    Growing up, the good dishes stayed behind glass, never the table. Kaunteya makes theirs to actually use.
+
+    Each piece is hand painted by trained artisans in Delhi with motifs drawn from Indian manuscript art and temple architecture, then fired three times to set the color and the 24 karat gold detail. Fine bone china, sturdy enough for a Tuesday, pretty enough for a dinner party.
+
+    Featured in this carousel:
+    • Byah Tea Pot
+    • Jyamiti Charger Plate
+    • Shakti Mini Tea Mugs (Set of 6)
+
+    Ships to the US from Kaunteya.
+
+    Discover Kaunteya on Mela →
+    #Kaunteya #BoneChina #ModernIndianDesign #HandPainted #DiscoveredOnMela
+
+  products:
+    - name: Byah Tea Pot
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-87daec89-b292-41d2-bdd0-01525c3d0252.jpg
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/4914e91f-e00e-4f7d-9eab-922ff76804b1.png
+      blotato_design_id: 8b245853-22a0-45a5-83d5-c5fac364e99e
+      alt_text: White fine bone china teapot with black and gold hand painted procession motif on a warm dining table with candles and marigold petals
+      price_usd: 130
+      dev_listing_id: 6a5cd6f4-8bd7-4701-b761-f735d71859c7
+      shopatmela_url: https://www.shopatmela.com/l/6a5cd6f4-8bd7-4701-b761-f735d71859c7
+      listing_verified: "200 OK 2026-12-02, meta description matches product"
+
+    - name: Jyamiti Charger Plate
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-4434b9c2-5db1-4376-b943-4f8f785c94b2.jpg
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/bc012214-7ca4-42fb-8ffd-606310ec78e5.png
+      blotato_design_id: 2bb8bc07-2909-4d18-8ed6-359d76b256af
+      alt_text: White and green fine bone china charger plate with gold geometric pattern on a set dining table with candlelight
+      price_usd: 80
+      dev_listing_id: 6a5cdc34-ae47-4080-9856-252b673e987e
+      shopatmela_url: https://www.shopatmela.com/l/6a5cdc34-ae47-4080-9856-252b673e987e
+      listing_verified: "200 OK 2026-12-02, meta description matches product"
+
+    - name: Shakti Mini Tea Mugs (Set of 6)
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/videogen2-render-5cd1b115-00d7-40e6-82a3-7e8be3bae475.jpg
+      watermarked_image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/b4d600b0-99f5-475e-b8c1-dc6b614cd78c.png
+      blotato_design_id: aab05477-f146-4c2d-a2b2-f06935522fbe
+      alt_text: Six white fine bone china mini tea mugs with green trim and hand painted figures on a wooden tray in a modern kitchen
+      price_usd: 173
+      dev_listing_id: 6a5cd8af-b1d6-4913-8963-cd3bc2502fd9
+      shopatmela_url: https://www.shopatmela.com/l/6a5cd8af-b1d6-4913-8963-cd3bc2502fd9
+      listing_verified: "200 OK 2026-12-02 — resolves to Shakti mugs, not the Pichwai duplicate CSV row; see cooldown_check data-quality flag above"
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Indian Home Decor & Artisan Kitchen
+      board_id: "1103593152379723626"
+
+  pins:
+    - name: Byah Tea Pot
+      status: excluded   # staged only — not submitted this run (never call blotato_create_post)
+      board_id: "1103593152379723626"
+      title: Hand Painted Bone China Tea Pot | Indian Artisan Tableware
+      description: Kaunteya's Byah tea pot is hand painted in Delhi with a black and gold procession motif on fine bone china, finished with 24 karat gold. A conversation piece for your tea table. Discovered on Mela.
+      alt_text: White fine bone china teapot with black and gold hand painted procession motif on a warm dining table with candles and marigold petals
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/4914e91f-e00e-4f7d-9eab-922ff76804b1.png
+      shopatmela_url: https://www.shopatmela.com/l/6a5cd6f4-8bd7-4701-b761-f735d71859c7
+      link: "https://www.shopatmela.com/l/6a5cd6f4-8bd7-4701-b761-f735d71859c7?utm_source=pinterest&utm_medium=social&utm_campaign=kaunteya_w5&utm_content=byah_tea_pot"
+
+    - name: Jyamiti Charger Plate
+      status: excluded
+      board_id: "1103593152379723626"
+      title: Hand Painted Bone China Charger Plate | Indian Ceramic Tableware
+      description: Kaunteya's Jyamiti charger plate is hand painted with a green and gold geometric pattern on fine bone china, inspired by Indian temple architecture. Discovered on Mela.
+      alt_text: White and green fine bone china charger plate with gold geometric pattern on a set dining table with candlelight
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/bc012214-7ca4-42fb-8ffd-606310ec78e5.png
+      shopatmela_url: https://www.shopatmela.com/l/6a5cdc34-ae47-4080-9856-252b673e987e
+      link: "https://www.shopatmela.com/l/6a5cdc34-ae47-4080-9856-252b673e987e?utm_source=pinterest&utm_medium=social&utm_campaign=kaunteya_w5&utm_content=jyamiti_charger_plate"
+
+    - name: Shakti Mini Tea Mugs
+      status: excluded
+      board_id: "1103593152379723626"
+      title: Hand Painted Mini Tea Mugs Set of 6 | Indian Bone China
+      description: Kaunteya's Shakti mini tea mugs are hand painted in Delhi on fine bone china with 24 karat gold accents, sold as a set of six. Discovered on Mela.
+      alt_text: Six white fine bone china mini tea mugs with green trim and hand painted figures on a wooden tray in a modern kitchen
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/b4d600b0-99f5-475e-b8c1-dc6b614cd78c.png
+      shopatmela_url: https://www.shopatmela.com/l/6a5cd8af-b1d6-4913-8963-cd3bc2502fd9
+      link: "https://www.shopatmela.com/l/6a5cd8af-b1d6-4913-8963-cd3bc2502fd9?utm_source=pinterest&utm_medium=social&utm_campaign=kaunteya_w5&utm_content=shakti_mini_tea_mugs"
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/kaunteya
+  checks:
+    brand_story:
+      result: pass
+      note: Brand page JSON-LD matches shopify_brands.py brand_story verbatim; live, 200 OK.
+    artisan_details:
+      result: pass
+      note: Hand-painted-in-Delhi craft detail visible on brand page and per-listing.
+    product_findability:
+      result: pass
+      note: Pinterest pins link directly to each product's own listing; IG links to brand page.
+    mobile_responsive:
+      result: tbd
+      note: Not checked this run (no browser rendering tool available in this sandbox).
+  observations:
+    - theme: clean
+      severity: low
+      status: resolved
+      description: >
+        Dev_Listing_ID duplicate-row issue in kaunteya_products_classified.csv (see
+        cooldown_check) resolved via live-listing verification before use, not silently trusted.
+      mitigation: Flag to dev/product per the standing listing-ID-drift backlog item.
+
+# NOTES
+notes:
+  price_conversion: "INR 10780 / 83 = 129.9 -> $130; INR 6600 / 83 = 79.5 -> $80; INR 14300 / 83 = 172.3 -> $173 (round up per social-review Phase 2 rule)."
+  shipping_note: "Kaunteya is DDU (duties not prepaid) per shopify_brands.py — no duty claim made in caption per pre-publish-gate copy rule."
+  network_gap: "Same cdn.shopify.com network gap as Tarinika this run — see that file's notes."
+  phase_7b: "NOT RUN — needs Sharetribe Integration API creds unavailable in this cloud session, per standing guardrail. Run locally after founder approval."
