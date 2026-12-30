@@ -1,0 +1,129 @@
+---
+# trust-customs-duties-01 education carousel — staged 2026-12-30 weekly staging run
+# (social-staging/week-of-2026-12-30). Topic id: trust-customs-duties-01 (education-topics.yaml,
+# trust_service, verify:true, source_brands: [any]). Alternates type from last week's
+# cultural_education pick (craft-modern-indian, staged in open PR #19, 2026-12-23) per
+# meta.cadence. Grounded in this week's own two product brands (Vilvah, Banjaaran Studio),
+# both independently verified DDP, per the topic's own replenishment-method step 4 ("favor
+# brands already in this week's product-post lineup"). Cards rendered 2026-12-30 via HTML/CSS ->
+# PNG (local headless Chromium, /opt/pw-browsers/chromium-1243, --no-sandbox, no Blotato credits,
+# no external network dependency) per visual-style-guide.md Tool decision procedure.
+
+brand: null
+brand_slug: _education
+week: 1
+date_posted: null
+status: staged   # staged only — not scheduled this run
+platforms:
+  - instagram
+  - reddit
+format: carousel
+persona: Neha
+category: trust_service
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: full   # education content is always Full lane; verify:true claim
+hypothesis: "Angle 4 (claim-decoded, applied to a trust/service topic) with Neha lead: does naming this week's two actual DDP brands by name (Vilvah, Banjaaran Studio) instead of a generic 'it depends' out-save a fully abstract trust post?"
+gate_verdict: SHIP   # fully rendered + visually inspected locally; no blocked dependency for this tile
+coaching_notes: >
+  Diaspora anchor: present as situation (the specific anxiety of an unexpected delivery-day
+  charge) rather than identity — matches Neha's lane in buyer-personas.md (suitcase economy,
+  restocking, fair price vs. what she'd pay in India). Neha picked over Sarah (both allowed
+  personas) to diversify this batch's persona coverage: Tile 1 (Vilvah) used Sarah, Tile 2
+  (Banjaaran Studio) used Arun, so this tile deliberately covers a 3rd persona rather than
+  repeating Sarah a 2nd time in the same batch. Slide 1 is a typographic hook/title card, never
+  a product, per the hard rule. No payoff/product slide (this topic's Education Visual System
+  row says "No product — CTA card only"), so slide 2 (myth-vs-fact) absorbs both the
+  explanation and the CTA close, same 2-slide structure used by ship-01/pay-01/
+  trust-small-batch-01/quality-fizzy/craft-ayurveda-baby/returns-01.
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+  reddit_upvotes: null
+  reddit_outbound_clicks: null
+
+# VERIFICATION
+verification:
+  render_qc: >
+    Both slides rendered locally via headless Chromium (/opt/pw-browsers/chromium-1243,
+    --no-sandbox) at 1080x1080 and visually reviewed (Read tool) this run: legible at full
+    size, watermark present and subtle (bottom-right, navy on slide 1's cream background, cream
+    on slide 2's navy fact panel, per mela-kit.css), no overflow/clipping, slide 1 is a
+    typographic hook (no product). No external image fetch was needed for either slide.
+  claim_verification: >
+    verify:true claim on this topic. The "it depends, some prepay / many don't" framing is
+    checked against two independent sources: (1) shopify_brands.py's full us_duties column
+    across all 25 brand entries with a populated value — 9 DDP (prepaid) vs. 16 DDU (buyer owes
+    on delivery), so "many don't" is a verified majority, not a guess; (2) the two named brands'
+    own DDP status is independently confirmed at the per-listing level this same run — Vilvah
+    (cart-test note: "Fixed $10 duty... on all US orders over $59") and Banjaaran Studio (live
+    listing page's own checkout banner: "Banjaaran Studio ships free to the US. Duties included
+    in price... nothing is due when your order arrives"). No blanket "Mela" or catalog-wide
+    duty-free promise is made anywhere in the copy — the exact trap education-topics.yaml's own
+    note for this topic warns against.
+
+# INSTAGRAM
+instagram:
+  submission_id: null
+  scheduled_time: null
+  destination: "https://shopatmela.com?utm_source=instagram&utm_medium=social&utm_campaign=trustcustomsduties01_w1&utm_content=education_customs_duties"
+  topic: "trust-customs-duties-01 — Import duties and customs: will you owe anything extra on an order from India?"
+  visual_system: "Education (HTML cards, navy + marigold worn openly per the trust_service utility sub-system). Slide 1 = hook/title card, not a product."
+  slides:
+    - name: hook
+      image_render: log/_education/trust-customs-duties-01-w1/slide1-hook.png
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/a598cee1-f740-46e1-a4cb-babb32127fd8.png
+    - name: myth_vs_fact_close
+      image_render: log/_education/trust-customs-duties-01-w1/slide2-myth-fact.png
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/1870043a-6adf-4255-835e-b25b495ae653.png
+  alt_text:
+    - slide1: "Mela hook card reading Will customs charge you extra at the door, navy and cream typographic card about import duties"
+    - slide2: "Mela myth versus fact card about US customs duties on orders from India, explaining that some brands prepay duty at checkout and others don't"
+  caption: |
+    Will customs charge you extra at the door? Depends which brand you buy from.
+
+    Some Indian brands prepay US import duty at checkout, so the price you see is the price you pay, nothing due later. Vilvah and Banjaaran Studio, both featured this week, do this. Many other brands don't, which means you settle the duty when the package arrives instead.
+
+    Neither one is a red flag. It just changes what to expect, so check a brand's shipping policy before you order, not after.
+
+    Discover more on Mela →
+
+    #BuyingFromIndia #ImportDuties #ShippingExplained #OnlineShoppingTips #DiscoveredOnMela
+
+# REDDIT (draft only — manual, human-posted, per reddit-strategy.md; NOT posted this run)
+reddit:
+  status: draft
+  mode: "original_informational_post (mode 2 per reddit-strategy.md — value-first, no Mela plug baked into the body)"
+  candidate_subreddits:
+    - r/IndiansAbroad
+    - r/AmericanDesi
+  note: >
+    Reddit has no Blotato automation support and is human-posted only per reddit-strategy.md
+    ground rules (founder/team voice, always-disclose affiliation). This draft is NOT posted; it
+    is left for manual review and posting in a local/founder session. Verify each candidate
+    subreddit's current self-promotion rules before posting, per the doc's own caveat.
+  title: "PSA: 'duties handled' means different things depending on the brand you're ordering from"
+  body: |
+    Ordering from India-based brands that ship to the US, I've noticed duty handling is all over the place.
+
+    Some brands (e.g. Vilvah, Banjaaran Studio) bake the import duty into the checkout price, so nothing shows up later. Others leave it DDU, so you pay the carrier or customs separately when it arrives, sometimes weeks after you placed the order.
+
+    Worth checking a brand's shipping/customs policy page before you order, not after. Anyone else tracking this per-brand instead of assuming one way or the other?
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com
+  checks:
+    cultural_context: { result: pass, note: "Brand-agnostic topic; no single brand page promise to audit. CTA points to the Mela homepage, not a specific listing." }
+  observations:
+    - theme: ""
+      severity: ""
+      status: ""
+      description: ""
+      mitigation: ""
+
+# NOTES
+notes:
+  dual_platform_note: "This topic is trust_service (platforms: [instagram, reddit] per education-topics.yaml) — the Reddit leg is drafted above but NOT posted, per the automated-run guardrails and reddit-strategy.md's human-posted-only rule."
+  wife_signoff: "Not yet — staged for founder approval + wife grid-shape sign-off (automated staging run)."
+  network_note: "Both slides were rendered and verified entirely locally (no external image fetch needed), unlike this run's 2 product tiles which hit the cdn.shopify.com/sharetribe.imgix.net allowlist block."
