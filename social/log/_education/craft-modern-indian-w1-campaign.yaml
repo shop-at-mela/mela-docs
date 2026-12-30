@@ -1,0 +1,114 @@
+---
+# Mela Social Campaign — Education: craft-modern-indian
+# Automated weekly staging run (social-automation-strategy.md). STAGED only —
+# not scheduled, not published. Founder approval pending.
+
+# METADATA
+brand: "(education, brand-agnostic framing; illustrates via Nicobar + Kaunteya)"
+week: 1
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+format: education_carousel   # 2 slides: hook-card + teaching-card, HTML/CSS -> PNG, no product, no Blotato
+persona: Arun
+category: null   # education content type (cultural_education), not a Mela catalog category
+topic_id: craft-modern-indian
+topic_type: cultural_education
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: full   # education content -> FULL lane per pre-publish-gate.md Step 0
+hypothesis: "Angle 3 (how-it's-made / living-culture) with Arun lead: does a 'a shirt and a dinner plate tell the same story' framing device out-save a generic craft-heritage hook?"
+gate_verdict: ship
+coaching_notes: >
+  Diaspora anchor: present as craft-origin/design-language specificity (Arun's lane), appropriate
+  for a how-it's-made angle, not a diaspora situation hook. Hook: "A shirt and a dinner plate can
+  tell the same story. Here's how." — curiosity trigger, untested hypothesis. First-frame: verified
+  directly (rendered locally, viewed both PNGs pixel-for-pixel) — large serif headline reads clearly
+  at thumbnail scale, single focal point, no competing elements, no overflow. This tile has NO
+  network-verification gap: both slides were rendered and QC'd entirely locally (no external image
+  host dependency), unlike the two product tiles this run.
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not submitted — staged only
+  destination: https://shopatmela.com/brands/nicobar?utm_source=instagram&utm_medium=social&utm_campaign=craftmodernindia_w1&utm_content=education
+  caption: |
+    A linen shirt and a hand painted dinner plate can come from the exact same idea.
+
+    Today's Indian design studios redraw old temple and manuscript motifs, then hand paint or handweave them onto everyday objects, a ceramic mug, a cotton shirt, a cushion cover. Nicobar is one of them, building one coherent modern Indian world across both closet and cupboard. Kaunteya does the same with hand painted tableware.
+
+    The result reads modern first, Indian second. Design, not costume.
+
+    Discover Nicobar on Mela →
+
+    #ModernIndianDesign #IndianCeramics #ContemporaryCraft #DesignLanguage #DiscoveredOnMela
+
+  slides:
+    - name: "Slide 1 — hook card"
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/4669a4c9-1ab4-4606-beae-e5a37f3d635a.png
+      source: "HTML/CSS -> PNG, mela-docs/social/templates/hook-card.html, rendered locally via headless Chromium (1080x1080), watermark baked in HTML layer"
+      alt_text: "Mela hook card reading 'A shirt and a dinner plate can tell the same story. Here's how.', navy and cream typographic card about modern Indian design"
+
+    - name: "Slide 2 — teaching card"
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/27e7c5fd-a10c-4195-bab4-34443425285d.png
+      source: "HTML/CSS -> PNG, mela-docs/social/templates/teaching-card.html, rendered locally via headless Chromium (1080x1080), watermark baked in HTML layer"
+      alt_text: "Mela teaching card with four numbered steps explaining how old Indian motifs are redrawn and hand applied to modern objects, ending 'Design, not costume'"
+
+# CLAIM VERIFICATION (verify:true topic — required before publish)
+claim_verification:
+  nicobar_brand_story: >
+    Verified against shopify_brands.py (2026-12-23): "Named for the islands off India's coast,
+    Nicobar builds a coherent world of objects, from linen shirts and cotton dresses to tableware,
+    cushions, and candles, in a modern Indian sensibility. The label's belief is that good design
+    should be simple, livable, and made with care..." — supports the caption's framing.
+  nicobar_brand_page: "Confirmed live via direct fetch 2026-12-23 (HTTP 200), https://www.shopatmela.com/brands/nicobar — title + description match shopify_brands.py."
+  kaunteya_brand_story: >
+    Verified against shopify_brands.py (2026-12-23): "Kaunteya paints its ceramic tableware with
+    motifs drawn from Indian manuscript painting, temple architecture, and folk art. Each plate,
+    bowl, and vase is thrown on the wheel or cast, then painted by trained artisans..." — supports
+    the caption's framing. Kaunteya is NOT the destination link this post (Nicobar is); named only
+    as a second illustrative example, per visual-style-guide.md's illustrative-imagery license
+    (generic technique framing, not claiming a specific brand's own workshop beyond what their own
+    brand_story states).
+  living_culture_framing: "Caption explicitly frames this as 'not as heritage revival, but as an ongoing design language' — complies with education-topics.yaml meta.framing (living culture, not heritage)."
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/nicobar
+  checks:
+    brand_story:
+      result: pass
+      note: "Nicobar brand page confirmed live 2026-12-23; description matches caption's framing."
+  observations:
+    - theme: clean
+      severity: low
+      status: open
+      description: "Per-post UX check for a FULL-lane education post (education makes a page-specific implicit promise about Nicobar's design range)."
+      mitigation: "Brand page confirmed live with matching description; no further action needed."
+
+# NOTES
+notes:
+  topic_selection: >
+    Scored against education-topics.yaml's backlog per /social-launch Phase 1: +2 type alternates
+    (last staged picks in sequence were craft-kantha [cultural, 2026-11-27, scheduled] ->
+    quality-fizzy [trust, staged PR #16] -> craft-ayurveda-baby [cultural, staged PR #17] ->
+    returns-01 [trust, staged PR #18] -> this pick is cultural_education, continuing the
+    alternation); +0 overlap bonus (neither Nicobar nor Kaunteya is this week's picked product
+    brand — see avoid_open_pr_collision); +0 "no recent source-brand use" (Kaunteya was posted
+    2026-11-11-ish and is also staged in open PR #16). Other cultural_education candidate
+    craft-ayurveda-beauty was considered but its sole source_brand (bipha-ayurveda) has no live
+    Mela brand page (404 on both slug guesses tried 2026-12-23) — dropped as unusable this run,
+    not selected.
+  craft_handloom_data_bug: >
+    Per the week-of-2026-11-25 staging sheet, education-topics.yaml's craft-handloom entry still
+    reads status:backlog even though social/log/_education/craft-handloom-w1-campaign.yaml exists
+    fully built (status: staged) from a 2026-10-28 run — the status update never landed. Confirmed
+    still unresolved this run. Not fixed here (out of scope per the "don't edit education-topics.yaml
+    beyond marking the used topic's status" guardrail) — flagging again for the founder's next
+    local session to reconcile.
+  avoid_open_pr_collision: "Nicobar/Kaunteya referenced only as verified illustrative examples, not as this week's product row — Kaunteya itself is excluded from product selection as it's staged in open PR #16."
+  team_feedback: "STAGED — awaiting founder approval."

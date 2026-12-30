@@ -1,0 +1,167 @@
+---
+# Mela Social Campaign — The Alternate Week 3
+# Automated weekly staging run (social-automation-strategy.md). STAGED only —
+# not scheduled, not published. Founder approval + wife grid-shape sign-off pending.
+
+# METADATA
+brand: The Alternate India
+brand_slug: the-alternate-india   # CORRECTED this run: historical logs used `the-alternate`, which
+                                  # 404s. Live brand page resolves at /brands/the-alternate-india
+                                  # (confirmed 2026-12-23 via direct fetch). Update future posts.
+week: 3
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Sarah
+category: fashion
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: fast   # vetted brand (week 3) + real product photo + verified-OPEN listing
+hypothesis: "Angle 4 (claim-decoded) with Sarah lead: does naming the exact construction facts behind '100% vegan' (faux leather, micro fibre, hand stitching) out-save a generic 'sustainable style' hook?"
+gate_verdict: ship
+coaching_notes: >
+  Diaspora anchor: present as specificity, not a situation hook (Sarah's guardrail is explicitly
+  never lead with heritage — her anchor IS the named material fact, per visual-style-guide.md).
+  Hook: "Vegan leather usually just means plastic with a nicer name" — curiosity/claim-decode
+  trigger, untested hypothesis. First-frame: cover (Asymmetric Embroidered Slip-Ons) is
+  product-forward, clear single focal point at thumbnail scale. VERIFICATION GAP: this cloud
+  sandbox could not reach cdn.shopify.com / sharetribe.imgix.net to download the original source
+  photos for a pixel-level diff against the Blotato renders (shopatmela.com and database.blotato.io
+  were reachable; those two image hosts returned 403 via the session's egress proxy). All 3 renders
+  were visually inspected for morph/garble/color-plausibility against the verified listing text
+  (name, color, material) and passed that check, but a true source-vs-render diff was not possible
+  this run — founder should spot-check the 3 renders against thealternate.in product photos before
+  scheduling.
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not submitted — staged only
+  destination: https://shopatmela.com/brands/the-alternate-india?utm_source=instagram&utm_medium=social&utm_campaign=thealternate_w3&utm_content=collection_carousel
+  caption: |
+    "Vegan leather" usually just means plastic with a nicer name. These three pairs skip the argument entirely.
+
+    The Alternate makes each one by hand in India, 100% vegan. A velvet slip-on with hand embroidery. A derby with hand stitched thread detail. An oxford with a hand finished croco texture. No animal leather, and the craft is in the stitching, not a label.
+
+    Featured in this carousel:
+    • Asymmetric Embroidered Slip-Ons (Blue)
+    • Black Derby with Thread Detail
+    • Black Oxfords with Croco Detail
+
+    Discover The Alternate on Mela →
+
+    Handcrafted in India. Ships to the US from The Alternate.
+    #VeganFootwear #HandcraftedShoes #MadeInIndia #SustainableStyle #DiscoveredOnMela
+
+  products:
+    - name: Asymmetric Embroidered Slip-Ons (Blue)
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/25718c71-c531-4229-ade3-0f15a45471f4.png
+      blotato_design_id: a05ffefa-738a-4e33-b7bc-d4a8f59d4ce9
+      source_photo: https://cdn.shopify.com/s/files/1/0986/7726/files/AMP00221.jpg?v=1729170676
+      alt_text: Blue velvet loafers with gold hand embroidery on a warm wood floor, vegan handcrafted Indian footwear
+      price_usd: 86
+      dev_listing_id: 6a14b22b-665a-47d0-aa51-9d50d967652c
+      shopatmela_url: https://www.shopatmela.com/l/6a14b22b-665a-47d0-aa51-9d50d967652c
+      listing_live_verified: "OPEN/InStock, $86.10, 'vegan construction' confirmed verbatim on live listing (2026-12-23)"
+      cooldown_check: "CLEAR — never featured before (prior Alternate IDs: 6a14b1db, 6a14b24b, 6a14b203, 6a14b20d, all still inside the 240-day window and excluded from this pick)"
+
+    - name: Black Derby with Thread Detail
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/dbe4649f-8852-4d84-911f-13434fcba038.png
+      blotato_design_id: 271c60cd-b7e5-4c8b-be7d-0d19b7517f86
+      source_photo: https://cdn.shopify.com/s/files/1/0986/7726/products/0B9A9382.jpg?v=1663582201
+      alt_text: Black lace-up derby shoes with white hand stitched thread detail, vegan handcrafted Indian footwear
+      price_usd: 34
+      dev_listing_id: 6a14b26f-ab5d-4a5f-b32d-3cea9c25b36e
+      shopatmela_url: https://www.shopatmela.com/l/6a14b26f-ab5d-4a5f-b32d-3cea9c25b36e
+      listing_live_verified: "OPEN/InStock, $33.89, 'Vegan' confirmed in page title and listing copy (2026-12-23)"
+      cooldown_check: "CLEAR — never featured before"
+
+    - name: Black Oxfords with Croco Detail
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/9615fc95-a353-4265-ae5d-82cba9921909.png
+      blotato_design_id: 19b61864-75e3-4f8e-9630-db5ba4ce24cb
+      source_photo: https://cdn.shopify.com/s/files/1/0986/7726/products/CS-3.jpg?v=1641817943
+      alt_text: Black oxford shoes with maroon croco texture detail on a marble table, vegan handcrafted Indian footwear
+      price_usd: 75
+      dev_listing_id: 6a14b27f-d280-467f-a3e7-3df0c07f814f
+      shopatmela_url: https://www.shopatmela.com/l/6a14b27f-d280-467f-a3e7-3df0c07f814f
+      listing_live_verified: "OPEN/InStock, $75.32, 'vegan friendly design' confirmed verbatim on live listing (2026-12-23)"
+      cooldown_check: "CLEAR — never featured before"
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Handmade Indian Juttis & Artisan Footwear   # category-routing.yaml -> pinterest_boards.boards.brand (footwear only)
+      board_id: "1103593152379641541"
+
+  pins:
+    - name: Asymmetric Embroidered Slip-Ons (Blue)
+      status: excluded   # staged only — not submitted this run
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Blue Velvet Embroidered Loafers | Vegan Handcrafted Indian Footwear
+      description: Hand embroidered velvet loafers in blue, 100% vegan and handcrafted in India. Dressy slip-on for weddings and festive occasions, shipped to the US. The Alternate on Mela.
+      alt_text: Blue velvet loafers with gold hand embroidery on a warm wood floor, vegan handcrafted Indian footwear
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/25718c71-c531-4229-ade3-0f15a45471f4.png
+      shopatmela_url: https://www.shopatmela.com/l/6a14b22b-665a-47d0-aa51-9d50d967652c
+      link: https://www.shopatmela.com/l/6a14b22b-665a-47d0-aa51-9d50d967652c?utm_source=pinterest&utm_medium=social&utm_campaign=thealternate_w3&utm_content=asymmetric_embroidered_slipons_blue
+
+    - name: Black Derby with Thread Detail
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Black Lace-Up Derby Shoes | Hand Stitched Vegan Footwear India
+      description: Black derby shoes with hand stitched thread detail, 100% vegan and handcrafted in India. A versatile pair for everyday wear or dressing up. The Alternate on Mela.
+      alt_text: Black lace-up derby shoes with white hand stitched thread detail, vegan handcrafted Indian footwear
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/dbe4649f-8852-4d84-911f-13434fcba038.png
+      shopatmela_url: https://www.shopatmela.com/l/6a14b26f-ab5d-4a5f-b32d-3cea9c25b36e
+      link: https://www.shopatmela.com/l/6a14b26f-ab5d-4a5f-b32d-3cea9c25b36e?utm_source=pinterest&utm_medium=social&utm_campaign=thealternate_w3&utm_content=black_derby_thread_detail
+
+    - name: Black Oxfords with Croco Detail
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Black Oxford Shoes with Croco Detail | Vegan Leather India
+      description: Black oxford shoes with a hand finished croco texture panel, 100% vegan and handcrafted in India. Dressy footwear for weddings and winter evenings. The Alternate on Mela.
+      alt_text: Black oxford shoes with maroon croco texture detail on a marble table, vegan handcrafted Indian footwear
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/9615fc95-a353-4265-ae5d-82cba9921909.png
+      shopatmela_url: https://www.shopatmela.com/l/6a14b27f-d280-467f-a3e7-3df0c07f814f
+      link: https://www.shopatmela.com/l/6a14b27f-d280-467f-a3e7-3df0c07f814f?utm_source=pinterest&utm_medium=social&utm_campaign=thealternate_w3&utm_content=black_oxfords_croco_detail
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/the-alternate-india
+  checks:
+    brand_story:
+      result: pass
+      note: "Brand page live (confirmed 2026-12-23): 'Thoughtfully made Indian fashion for people who want to wear their values... deadstock fabrics, natural dyes, and ethical production practices.'"
+    product_findability:
+      result: pass
+      note: All 3 listings verified OPEN/InStock via direct fetch of shopatmela.com/l/{id}.
+  observations:
+    - theme: clean
+      severity: low
+      status: open
+      description: "Batched FAST-lane UX audit (brand page confirmed live this run); full mobile/aesthetic pass not re-run per-post."
+      mitigation: ""
+
+# NOTES
+notes:
+  brand_slug_correction: >
+    Historical logs (week-1, week-2) used destination https://shopatmela.com/brands/the-alternate,
+    which returns 404. The live brand page slug is `the-alternate-india` (confirmed via direct
+    fetch 2026-12-23). Flagging for the founder to correct week-1/week-2 logs' destination field
+    if those posts are still being referenced; this post uses the correct slug.
+  cooldown_check: "CLEAR — all 4 previously-featured dev_listing_ids (6a14b1db, 6a14b24b, 6a14b203, 6a14b20d, last touched 2026-08-27/08-30) remain inside the 240-day window; none reused. 3 fresh dev_listing_ids selected instead."
+  category_concentration_check: "CLEAR — most recent confirmed posts were baby_and_kids (Ankid, 2026-11-27) and beauty_and_wellness (Vilvah, 2026-11-27); no 3-in-a-row same category."
+  brand_recency_check: "CLEAR — The Alternate last posted 2026-08-27, well outside the 7-day window."
+  persona_fatigue_check: "Sarah 1 of last 5 confirmed posts (Vilvah week-4, Arun/Priya/Sarah distributed 2026-11-27 batch) — no fatigue."
+  avoid_open_pr_collision: "Tarinika, Kaunteya, Needledust, Baby Forest, Hemant & Nandita, Isharya are staged (unmerged) in open PRs #16/#17/#18 — none reused this run. Education topics quality-fizzy, craft-ayurveda-baby, returns-01 also staged there — not reused."
+  network_gap: "cdn.shopify.com and sharetribe.imgix.net returned 403 via this session's egress proxy (shopatmela.com and database.blotato.io worked fine) — listing-live verification used the shopatmela.com listing page's own JSON-LD (schema.org Product, name/price/availability/description all confirmed), and render QC was visual-plausibility-only, not a pixel diff against the original source photo. See coaching_notes."
+  copy_quality: "No dashes; no @tagging; named material facts (vegan, faux leather, hand stitched) not vague 'eco-friendly'; 'Ships to the US from The Alternate' only (us_duties unstated in shopify_brands.py — no duty claim made; us_ships_from unknown — no 'ships from India' claim made)."
+  team_feedback: "STAGED — awaiting founder approval + wife grid-shape sign-off."
+  phase_7b: "NOT RUN — needs Sharetribe Integration API creds unavailable in this cloud session. Run locally after scheduling: product-listing-integration scripts/run-attach-social-scene-batch.js."

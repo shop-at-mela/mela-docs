@@ -1,0 +1,165 @@
+---
+# Mela Social Campaign — Ankid Week 5
+# Automated weekly staging run (social-automation-strategy.md). STAGED only —
+# not scheduled, not published. Founder approval + wife grid-shape sign-off pending.
+
+# METADATA
+brand: Ankid
+brand_slug: ankid
+week: 5
+date_posted: null   # not yet scheduled — staged only, awaiting founder approval
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Priya
+category: baby_and_kids
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: fast   # vetted brand (5th campaign) + real product photo + verified-OPEN listing
+hypothesis: "Angle 5 (occasion-in-America) with Priya lead: does a 'hosting family for winter, not just bundling up' situation hook out-save a generic cold-weather kidswear post?"
+gate_verdict: ship
+coaching_notes: >
+  Diaspora anchor: strong, situation-first ("hosting family for the holidays... not just bundled
+  up"), never identity-labeled. Hook untested hypothesis. First-frame: cover (Quilted Long Jacket)
+  is product-forward, reads clearly at thumbnail scale. DETAIL-CRITICAL FLAG for founder eyeball:
+  the Quilted Long Jacket's product name says "Red & Green" colorway, but the render shows the
+  jacket folded, showing red exterior + a small pink/green floral appliqué motif only — the green
+  lining (if any) would be hidden by the fold, which is plausible for a folded presentation, but
+  the render's texture reads more corduroy-ribbed than classically "quilted" (diamond-stitch).
+  Could not pixel-diff against the source photo this run (see network_gap note) — founder should
+  open the live listing's own gallery photo and compare texture/colorway before shipping this tile,
+  per visual-scorecard.md's morph-gate for detail-critical pieces.
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not submitted — staged only
+  destination: https://shopatmela.com/brands/ankid?utm_source=instagram&utm_medium=social&utm_campaign=ankid_w5&utm_content=collection_carousel
+  caption: |
+    Hosting family for the holidays and want your kid dressed for it, not just bundled up?
+
+    Ankid hand embroiders and hand finishes every piece in India, sized newborn to age ten. This set pairs a hand quilted jacket for the cold with a hand embroidered shacket and a Mukesh motif kurta pyjama set for when it is time to dress up.
+
+    A good fit for a winter gathering, a birthday, or a cozy week home from school.
+
+    Featured in this carousel:
+    • Hand-Quilted Long Jacket (Red & Green)
+    • Hand-Embroidered Cotton Shacket (Beige)
+    • Cotton Kurta Pyjama Set with Mukesh Motif (Ivory)
+
+    Discover Ankid on Mela →
+
+    Ships to the US from Ankid.
+    #AnkidKids #HandEmbroidered #KidsWinterStyle #IndianKidswear #DiscoveredOnMela
+
+  products:
+    - name: Hand-Quilted Long Jacket (Red & Green)
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/a1a5698e-d8d6-4cb9-9b02-177e0a2f67e4.png
+      blotato_design_id: b47d5dc7-3c79-42a9-8342-3b655df30593
+      source_photo: https://cdn.shopify.com/s/files/1/0855/4718/8528/files/133A2132-Edit-Edit.jpg?v=1735546014
+      alt_text: Red hand quilted cotton kids jacket with floral hand embroidery, folded on a wooden bench
+      price_usd: 51
+      dev_listing_id: 6a5ffd0a-3c0b-4acc-9294-0fea46ea16c6
+      shopatmela_url: https://www.shopatmela.com/l/6a5ffd0a-3c0b-4acc-9294-0fea46ea16c6
+      listing_live_verified: "OPEN/InStock, $51.19, 'hand-quilted cotton long jacket... green lining and hand-appliqué embroidery' confirmed verbatim on live listing (2026-12-23)"
+      cooldown_check: "CLEAR — never featured before (8 prior Ankid dev_listing_ids excluded, all still inside the 240-day window: 6a5ffce0, 6a5ffcfc, 6a5ffd2f, 6a5ffd6e, 6a5ffe38, 6a5ffedd, 6a5ffeee, 6a60024b)"
+      morph_risk_note: "MODERATE — see coaching_notes; folded presentation hides interior lining, render texture reads corduroy-ribbed rather than diamond-quilted. Flagged for founder eyeball, not blocked."
+
+    - name: Hand-Embroidered Cotton Shacket (Beige)
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/d6e915a9-66fc-419c-b13f-0f863ac4067b.png
+      blotato_design_id: 8bf18ab0-eeab-487f-9d5e-8f818f5bffc8
+      source_photo: https://cdn.shopify.com/s/files/1/0855/4718/8528/files/133A8608-Edit.jpg?v=1743607248
+      alt_text: Beige cotton kids shacket with hand embroidered animal motifs, folded on a wooden stool
+      price_usd: 35
+      dev_listing_id: 6a5ffd1e-cc4c-4360-89d1-607df9a43c8b
+      shopatmela_url: https://www.shopatmela.com/l/6a5ffd1e-cc4c-4360-89d1-607df9a43c8b
+      listing_live_verified: "OPEN/InStock, $35.02, 'hand-embroidered cotton shacket... button front in beige' confirmed verbatim on live listing (2026-12-23)"
+      cooldown_check: "CLEAR — never featured before"
+      morph_risk_note: low
+
+    - name: Cotton Kurta Pyjama Set with Mukesh Motif (Ivory)
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/71935d4f-6117-43ba-9e91-094e2a2cdc3d.png
+      blotato_design_id: 62dd68fd-6547-4e72-b4ab-9f1946cb53b9
+      source_photo: https://cdn.shopify.com/s/files/1/0855/4718/8528/files/fe05a04c-11a7-457b-bfe3-0b648cc0db39.jpg?v=1776925806
+      alt_text: Ivory cotton kurta pyjama set with gold Mukesh motif embroidery, folded near a wrapped gift box
+      price_usd: 46
+      dev_listing_id: 6a5ffd88-733e-4303-bc44-6616fc011a52
+      shopatmela_url: https://www.shopatmela.com/l/6a5ffd88-733e-4303-bc44-6616fc011a52
+      listing_live_verified: "OPEN/InStock, $45.80, 'Mukesh motif embroidery in ivory' confirmed verbatim on live listing (2026-12-23)"
+      cooldown_check: "CLEAR — never featured before"
+      morph_risk_note: "low — render shows small gold dot/sequin motifs consistent with Mukesh work"
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Indian Gift Ideas & Festive Occasions   # category-routing.yaml -> pinterest_boards.boards.occasion. None of these 3 carry a
+                                                     # verified-organic claim, so routed here per the Ankid/Nesavu board-fit precedent
+                                                     # (pinterest-playbook.md), not Modern Indian Nursery / Organic Baby Essentials.
+      board_id: "1103593152379723628"
+
+  pins:
+    - name: Hand-Quilted Long Jacket (Red & Green)
+      status: excluded   # staged only — not submitted this run
+      submission_id: null
+      board_id: "1103593152379723628"
+      title: Hand Quilted Kids Jacket | Indian Winter Wear for Babies and Kids
+      description: Hand quilted cotton jacket with hand appliqué embroidery, sized for babies and kids 0 to 8 years. A warm layer for winter gatherings. Ankid on Mela.
+      alt_text: Red hand quilted cotton kids jacket with floral hand embroidery, folded on a wooden bench
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/a1a5698e-d8d6-4cb9-9b02-177e0a2f67e4.png
+      shopatmela_url: https://www.shopatmela.com/l/6a5ffd0a-3c0b-4acc-9294-0fea46ea16c6
+      link: https://www.shopatmela.com/l/6a5ffd0a-3c0b-4acc-9294-0fea46ea16c6?utm_source=pinterest&utm_medium=social&utm_campaign=ankid_w5&utm_content=quilted_long_jacket
+
+    - name: Hand-Embroidered Cotton Shacket (Beige)
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379723628"
+      title: Hand Embroidered Kids Shacket | Indian Cotton Clothing for Kids
+      description: Beige cotton shacket with hand embroidered appliqué detail, button front, sized 1 to 10 years. A layering piece for cooler days. Ankid on Mela.
+      alt_text: Beige cotton kids shacket with hand embroidered animal motifs, folded on a wooden stool
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/d6e915a9-66fc-419c-b13f-0f863ac4067b.png
+      shopatmela_url: https://www.shopatmela.com/l/6a5ffd1e-cc4c-4360-89d1-607df9a43c8b
+      link: https://www.shopatmela.com/l/6a5ffd1e-cc4c-4360-89d1-607df9a43c8b?utm_source=pinterest&utm_medium=social&utm_campaign=ankid_w5&utm_content=beige_shacket
+
+    - name: Cotton Kurta Pyjama Set with Mukesh Motif (Ivory)
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379723628"
+      title: Ivory Kurta Pyjama Set with Mukesh Embroidery | Kids Festive Wear
+      description: Cotton kurta pyjama set with Mukesh motif embroidery in ivory, sized for babies and kids. A festive look for a winter celebration. Ankid on Mela.
+      alt_text: Ivory cotton kurta pyjama set with gold Mukesh motif embroidery, folded near a wrapped gift box
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/71935d4f-6117-43ba-9e91-094e2a2cdc3d.png
+      shopatmela_url: https://www.shopatmela.com/l/6a5ffd88-733e-4303-bc44-6616fc011a52
+      link: https://www.shopatmela.com/l/6a5ffd88-733e-4303-bc44-6616fc011a52?utm_source=pinterest&utm_medium=social&utm_campaign=ankid_w5&utm_content=ivory_kurta_pyjama_mukesh_motif
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/ankid
+  checks:
+    brand_story:
+      result: pass
+      note: "Brand page live (confirmed 2026-12-23, HTTP 200)."
+    product_findability:
+      result: pass
+      note: All 3 listings verified OPEN/InStock via direct fetch of shopatmela.com/l/{id}.
+  observations:
+    - theme: clean
+      severity: low
+      status: open
+      description: "Batched FAST-lane UX audit; full mobile/aesthetic pass not re-run per-post."
+      mitigation: ""
+
+# NOTES
+notes:
+  cooldown_check: "CLEAR — all 8 previously-featured dev_listing_ids excluded (see products[].cooldown_check); 3 fresh dev_listing_ids selected."
+  category_concentration_check: "CLEAR — most recent confirmed posts were baby_and_kids (Ankid, 2026-11-27, 26 days ago) and beauty_and_wellness (Vilvah, 2026-11-27); no 3-in-a-row same category."
+  brand_recency_check: "CLEAR — Ankid last posted/scheduled 2026-11-27, 26 days clear of the 7-day window."
+  persona_fatigue_check: "Priya was 1 of 5 in the 2026-11-27 batch (Priya/Arun/Sarah distributed); no fatigue at 2 of last 5 with this post added."
+  avoid_open_pr_collision: "Tarinika, Kaunteya, Needledust, Baby Forest, Hemant & Nandita, Isharya staged (unmerged) in open PRs #16/#17/#18 — none reused. Education topics quality-fizzy, craft-ayurveda-baby, returns-01 also staged there — not reused."
+  network_gap: "cdn.shopify.com returned 403 via this session's egress proxy (shopatmela.com and database.blotato.io worked fine) — listing-live verification used the shopatmela.com listing page's own JSON-LD; render QC was visual-plausibility-only, not a pixel diff against the original source photo. See coaching_notes for the Quilted Long Jacket detail flag."
+  copy_quality: "No dashes; no @tagging; no duty claim (Ankid is DDU per shopify_brands.py, not DDP — duties correctly omitted); 'Ships to the US from Ankid' only, no 'ships from India' claim (us_ships_from unstated)."
+  team_feedback: "STAGED — awaiting founder approval + wife grid-shape sign-off."
+  phase_7b: "NOT RUN — needs Sharetribe Integration API creds unavailable in this cloud session. Run locally after scheduling: product-listing-integration scripts/run-attach-social-scene-batch.js."
