@@ -311,7 +311,12 @@ topics:
     personas: [neha, sarah]
     source_brands: [any]
     verify: true  # high-stakes claim, must confirm actual duty/customs facts, not assume
-    status: backlog
+    status: used
+    week_used: 1  # automated staging run 2026-12-30, Neha lead; paired thematically with this
+                  # week's Vilvah + Banjaaran Studio product rows (both independently verified
+                  # DDP). "Many don't" claim checked against shopify_brands.py's full us_duties
+                  # column (9 DDP / 16 DDU of 25 populated entries), not asserted from vibes. See
+                  # social/log/_education/trust-customs-duties-01-w1-campaign.yaml.
     note: >
       DUTIES VARY BY BRAND (clarified 2026-08-05). Some brands prepay duties (DDP,
       landed cost at checkout), MANY do not — buyer may owe duties on delivery. NEVER

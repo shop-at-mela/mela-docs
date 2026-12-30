@@ -1,0 +1,156 @@
+# METADATA
+brand: Banjaaran Studio
+brand_slug: banjaaranstudio
+week: 3
+date_posted: null   # staged only — not scheduled this run
+status: staged       # staged | scheduled | published — set by the founder's approval session
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Arun
+category: fashion
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: fast
+hypothesis: "Testing angle #2 (discovery, 'brands you can't find') with Arun lead on Banjaaran Studio footwear — does a 'saree print, shoe silhouette' discovery hook out-save a direct craft-heritage framing?"
+gate_verdict: ship
+coaching_notes: "Diaspora anchor present at the visual layer (snow-visible US entryway on Patola scene, US wedding-vanity scene on Python mules), not caption identity language. Two candidate products (Maharaja Brogues, Mirza Brogues) were screened out for exoticizing/aristocratic-heritage source copy before any render was requested."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not submitted — staged only
+  destination: https://shopatmela.com/brands/banjaaran-studio?utm_source=instagram&utm_medium=social&utm_campaign=banjaaranstudio_w3&utm_content=collection_carousel
+  caption: |
+    A Jaipur studio turns saree-worthy prints into shoes you actually wear.
+
+    Banjaaran Studio hand-finishes each pair in its own studio, from a digitally printed Patola motif designed by artisans in Gujarat to hand embroidered botanical artwork. Made in India, finished by hand.
+
+    This week we are spotlighting the Patola Loafers, the Bewitching Beans Cone Mules, and the Python Cone Mules.
+
+    Featured in this carousel:
+    • Patola Loafers, Coal
+    • The Bewitching Beans Cone Mules
+    • Python Cone Mules
+
+    Banjaaran Studio ships free to the US, duties included.
+
+    Discover Banjaaran Studio on Mela →
+
+    #BanjaaranStudio #PatolaPrint #HandcraftedFootwear #MadeInIndia #DiscoveredOnMela
+
+  products:
+    - name: Patola Loafers, Men – Coal
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/2932cbde-f6bb-40bf-b0fc-5276d6df65b1.png
+      blotato_design_id: 6513754a-caed-4f4c-8e8d-b89628d0de4a
+      alt_text: Patola print loafers in coal black on a marble console table with a wool scarf and keys near a sunlit entryway
+      price_usd: 90
+      dev_listing_id: 6a12847d-663d-4a7b-803b-610d3360669f
+      cooldown_check: "CLEAR — never featured in the week-1 campaign (Ikat Mules, Callidus Loafers, Leon Loafers) or the confirmed-published week-2 campaign (Ikat Loafers Coal, Patola Brogues Coal, Bori Bomber Sneakers)"
+      live_verified: "OPEN/InStock, confirmed via direct shopatmela.com/l/ fetch (HTTP 200), 2026-12-30. Live copy: 'Crafted using Patola textiles designed by artisans from Gujarat... Digital printed Patola fabric... ships free to the US, duties included.'"
+      shopatmela_url: https://www.shopatmela.com/l/6a12847d-663d-4a7b-803b-610d3360669f
+      watermark: "present, HTML/CSS composite, bottom-right"
+
+    - name: The Bewitching Beans Cone Mules, Women
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/9b57241d-b7c4-4cda-8f66-f6301762b219.png
+      blotato_design_id: 99e12c47-af19-4170-97d1-2e1ce3cbd305
+      alt_text: Embroidered coffee plant cone mules on a wood bench beside a steaming mug of coffee in a sunlit living room
+      price_usd: 140
+      dev_listing_id: 6a1284ff-3203-4e78-922d-28f79dbfc177
+      cooldown_check: "CLEAR — never featured in the week-1 campaign (Ikat Mules, Callidus Loafers, Leon Loafers) or the confirmed-published week-2 campaign (Ikat Loafers Coal, Patola Brogues Coal, Bori Bomber Sneakers)"
+      live_verified: "OPEN/InStock, confirmed via direct shopatmela.com/l/ fetch (HTTP 200), 2026-12-30. Live copy: 'Embroidered coffee plant artwork... Chevron-pattern textile upper... Handcrafted.'"
+      shopatmela_url: https://www.shopatmela.com/l/6a1284ff-3203-4e78-922d-28f79dbfc177
+      watermark: "present, HTML/CSS composite, bottom-right"
+
+    - name: Python Cone Mules, Women
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/3e3eaf1a-790a-4c5e-a9f5-c58f63476ca1.png
+      blotato_design_id: 28c655ff-fbc5-47d1-a4e6-21780b1b428a
+      alt_text: Hair-on leather cone mules in a bold pattern on a marble vanity with a velvet clutch and string lights
+      price_usd: 90
+      dev_listing_id: 6a128498-3c18-4424-9358-b651e80d66ec
+      cooldown_check: "CLEAR — never featured in the week-1 campaign (Ikat Mules, Callidus Loafers, Leon Loafers) or the confirmed-published week-2 campaign (Ikat Loafers Coal, Patola Brogues Coal, Bori Bomber Sneakers)"
+      live_verified: "OPEN/InStock, confirmed via direct shopatmela.com/l/ fetch (HTTP 200), 2026-12-30. Live copy: 'Handcrafted with exquisitely patterned hair-on leather and finished with antique brass embellishments.'"
+      shopatmela_url: https://www.shopatmela.com/l/6a128498-3c18-4424-9358-b651e80d66ec
+      watermark: "present, HTML/CSS composite, bottom-right"
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Artisan Footwear
+      board_id: "1103593152379641541"
+
+  pins:
+    - name: Patola Loafers, Men – Coal
+      status: excluded   # staged only — not submitted this run
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Patola Print Loafers for Men | Handcrafted Footwear From India
+      description: Banjaaran Studio hand-finishes the Patola Loafers in its own studio in India. Ships free to the US, duties included. Discovered on Mela.
+      alt_text: Patola print loafers in coal black on a marble console table with a wool scarf and keys near a sunlit entryway
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/2932cbde-f6bb-40bf-b0fc-5276d6df65b1.png
+      shopatmela_url: https://www.shopatmela.com/l/6a12847d-663d-4a7b-803b-610d3360669f
+      link: https://www.shopatmela.com/l/6a12847d-663d-4a7b-803b-610d3360669f?utm_source=pinterest&utm_medium=social&utm_campaign=banjaaranstudio_w3&utm_content=patola_loafers_coal
+
+    - name: The Bewitching Beans Cone Mules
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Embroidered Cone Mules with Coffee Plant Artwork | Handcrafted From India
+      description: Banjaaran Studio hand-finishes the Bewitching Beans Cone Mules in its own studio in India. Ships free to the US, duties included. Discovered on Mela.
+      alt_text: Embroidered coffee plant cone mules on a wood bench beside a steaming mug of coffee in a sunlit living room
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/9b57241d-b7c4-4cda-8f66-f6301762b219.png
+      shopatmela_url: https://www.shopatmela.com/l/6a1284ff-3203-4e78-922d-28f79dbfc177
+      link: https://www.shopatmela.com/l/6a1284ff-3203-4e78-922d-28f79dbfc177?utm_source=pinterest&utm_medium=social&utm_campaign=banjaaranstudio_w3&utm_content=bewitching_beans_cone_mules
+
+    - name: Python Cone Mules
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379641541"
+      title: Hair-On Leather Cone Mules | Statement Footwear From India
+      description: Banjaaran Studio hand-finishes the Python Cone Mules in its own studio in India. Ships free to the US, duties included. Discovered on Mela.
+      alt_text: Hair-on leather cone mules in a bold pattern on a marble vanity with a velvet clutch and string lights
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/3e3eaf1a-790a-4c5e-a9f5-c58f63476ca1.png
+      shopatmela_url: https://www.shopatmela.com/l/6a128498-3c18-4424-9358-b651e80d66ec
+      link: https://www.shopatmela.com/l/6a128498-3c18-4424-9358-b651e80d66ec?utm_source=pinterest&utm_medium=social&utm_campaign=banjaaranstudio_w3&utm_content=python_cone_mules
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/banjaaran-studio
+  checks:
+    brand_story:
+      result: warn
+      note: "Brand-level story/tagline claims block printing, kantha, and handloom fashion, but the live catalog is 100% footwear (loafers, brogues, sneakers, mules) with illustrated/printed/embroidered uppers, not woven textile garments. Copy for this campaign is grounded in each product's own listing text, not the brand-level claim."
+    artisan_details:
+      result: pass
+      note: Patola textile design + hand embroidery both named on the specific products' own listings
+    cultural_context:
+      result: pass
+      note: Patola motif origin (Gujarat) named at the product layer, not the user's identity
+    aesthetic_match:
+      result: pass
+      note: Warm US-home scenes match brand's editorial product photography style
+    product_findability:
+      result: pass
+      note: Product names included in caption
+    mobile_responsive:
+      result: tbd
+      note: Needs verification
+  observations:
+    - theme: brand_story_buried
+      severity: low
+      status: open
+      description: "shopify_brands.py's Banjaaran Studio brand_story/brand_tagline describes a block-print/kantha/handloom textile brand, but the live catalog the brand actually sells on Mela is 100% footwear. This is the same drift already flagged in education-topics.yaml's craft-blockprint entry (2026-08-01 note)."
+      mitigation: "Worked around this run by grounding all copy in each product's own live listing text. Suggest updating shopify_brands.py's Banjaaran Studio entry to describe the footwear catalog accurately, or confirming whether a separate textile line exists that simply isn't live yet."
+
+# NOTES
+notes:
+  numbering_correction: "This tile was initially drafted as 'week-2' before discovering Banjaaran Studio already has a confirmed-published week-2 campaign (2026-11-11, Ikat Loafers Coal / Patola Brogues Coal / Bori Bomber Sneakers). Relabeled to week-3 before this file was ever committed; the original week-2-campaign.yaml on disk was restored untouched (verified byte-identical to HEAD after the correction)."
+  category_note: "Fashion row this week is footwear, not textile apparel — see brand_story_buried observation above."
+  copy_quality: "2 candidate products (Maharaja Brogues, Mirza Brogues) were read and dropped before any render was requested: their own listing copy leans on 'opulent Maharajas/aristocratic heritage' and 'imported genuine crocodile leather' with overwrought 'poetic heritage' framing — exoticizing-adjacent and an exotic-leather-sourcing optics concern. Not used."
+  shipping_clarity: "Banjaaran Studio ships free to the US, duties included — verified twice: shopify_brands.py (us_duties: DDP, us_shipping: free) and the live listing page's own checkout-banner text."
+  product_diversity: "3 new SKUs (Patola Loafers, Bewitching Beans Mules, Python Mules) not used in week-1 (Ikat Mules, Callidus Loafers, Leon Loafers) or week-2 (Ikat Loafers Coal, Patola Brogues Coal, Bori Bomber Sneakers)."
+  team_feedback: "Pending — staged for founder approval, not yet reviewed."
+  network_note: "This session could reach shopatmela.com directly (no Cloudflare challenge) and database.blotato.io, but not cdn.shopify.com/sharetribe.imgix.net (session network allowlist). Visual QC done against listing text + CSV, not a raw-source pixel diff."

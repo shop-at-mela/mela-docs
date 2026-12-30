@@ -1,0 +1,156 @@
+# METADATA
+brand: Vilvah Store
+brand_slug: vilvah
+week: 5
+date_posted: null   # staged only — not scheduled this run
+status: staged       # staged | scheduled | published — set by the founder's approval session
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Sarah
+category: beauty_and_wellness
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: fast
+hypothesis: "Testing angle #3 (how-it's-made/farm process) with Sarah lead on Vilvah, seasonal 'cracked heels' hook — does a timely seasonal pain point out-save the brand's prior claim-decoded/belonging hooks?"
+gate_verdict: ship
+coaching_notes: "Diaspora anchor present as seasonal situation (winter dry skin), not identity. Minor non-blocking coaching note: hair-kit render's fine-print ingredient sub-text is garbled (main product names/claims are clean)."
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not submitted — staged only
+  destination: https://shopatmela.com/brands/vilvah-store?utm_source=instagram&utm_medium=social&utm_campaign=vilvah_w5&utm_content=collection_carousel
+  caption: |
+    Your heels did not survive this winter. Start here.
+
+    Vilvah grows, presses, and bottles its own ingredients on a working farm in Tamil Nadu. Goat milk, cold pressed oils, and botanical extracts, with no synthetic chemicals.
+
+    This week we are spotlighting the Foot Cream for cracked heels, the Charcoal Goat Milk Soap, and the Frizz Free Hair Kit.
+
+    Featured in this carousel:
+    • Foot Cream (Treats Cracked Heels)
+    • Charcoal Goatmilk Soap
+    • Frizz Free Hair Kit
+
+    Ships to the US from Vilvah. Duties included at checkout on US orders over $59.
+
+    Discover Vilvah on Mela →
+
+    #Vilvah #CleanBeauty #GoatMilkSkincare #NaturalHaircare #DiscoveredOnMela
+
+  products:
+    - name: Foot Cream (Treats Cracked Heels)
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/b7de2c7e-88d1-4d51-b0be-775a2ecad258.png
+      blotato_design_id: 1e02473c-6524-417a-986c-293da7b2d4b7
+      alt_text: Vilvah foot cream tin for cracked heels on a wood bathroom shelf with a folded towel and potted aloe plant
+      price_usd: 22.49
+      dev_listing_id: 6a13d60a-89c1-427d-bf4e-3aa569185246
+      cooldown_check: "CLEAR — never featured in any prior Vilvah campaign (1-4)"
+      live_verified: "OPEN/InStock, confirmed via direct shopatmela.com/l/ fetch (HTTP 200), 2026-12-30"
+      shopatmela_url: https://www.shopatmela.com/l/6a13d60a-89c1-427d-bf4e-3aa569185246
+      watermark: "present, HTML/CSS composite, bottom-right"
+
+    - name: Charcoal Goatmilk Soap
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/69fe28e0-c7c4-445e-8362-acde2744919a.png
+      blotato_design_id: 06f8ff91-23d0-4097-8330-f1f2a8816a56
+      alt_text: Vilvah charcoal goat milk soap bar on a stone dish with folded towels and eucalyptus on a marble counter
+      price_usd: 19.99
+      dev_listing_id: 6a13d585-8695-4131-bcfd-b222afb55a76
+      cooldown_check: "CLEAR — never featured in any prior Vilvah campaign (1-4)"
+      live_verified: "OPEN/InStock, confirmed via direct shopatmela.com/l/ fetch (HTTP 200), 2026-12-30"
+      shopatmela_url: https://www.shopatmela.com/l/6a13d585-8695-4131-bcfd-b222afb55a76
+      watermark: "present, HTML/CSS composite, bottom-right"
+
+    - name: Frizz Free Hair Kit
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/790f793e-89a9-4468-b87f-1ddad71a9788.png
+      blotato_design_id: 5aeb82ec-9c9d-4626-bf36-acfba315c003
+      alt_text: Vilvah frizz free hair kit with goat milk shampoo, conditioner, and serum bottles on a wood bathroom shelf
+      price_usd: 84.97
+      dev_listing_id: 6a13d622-9a90-4851-ad8a-560637d93373
+      cooldown_check: "CLEAR — never featured in any prior Vilvah campaign (1-4)"
+      live_verified: "OPEN/InStock, confirmed via direct shopatmela.com/l/ fetch (HTTP 200), 2026-12-30"
+      shopatmela_url: https://www.shopatmela.com/l/6a13d622-9a90-4851-ad8a-560637d93373
+      watermark: "present, HTML/CSS composite, bottom-right"
+      note: "Minor coaching note: small ingredient sub-text on the render is garbled (main label/product names are clean). Not a hard-fail; flagged for founder glance."
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Beauty Ritual
+      board_id: "1103593152379723631"
+
+  pins:
+    - name: Foot Cream (Treats Cracked Heels)
+      status: excluded   # staged only — not submitted this run
+      submission_id: null
+      board_id: "1103593152379723631"
+      title: Goat Milk Foot Cream for Cracked Heels | Natural Skincare From India
+      description: Vilvah's foot cream treats cracked heels with peppermint, argan, and mango butter, made on their own farm in Tamil Nadu. Ships to the US. Discovered on Mela.
+      alt_text: Vilvah foot cream tin for cracked heels on a wood bathroom shelf with a folded towel and potted aloe plant
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/b7de2c7e-88d1-4d51-b0be-775a2ecad258.png
+      shopatmela_url: https://www.shopatmela.com/l/6a13d60a-89c1-427d-bf4e-3aa569185246
+      link: https://www.shopatmela.com/l/6a13d60a-89c1-427d-bf4e-3aa569185246?utm_source=pinterest&utm_medium=social&utm_campaign=vilvah_w5&utm_content=foot_cream_cracked_heels
+
+    - name: Charcoal Goatmilk Soap
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379723631"
+      title: Charcoal Goat Milk Soap for Acne-Prone Skin | Natural Bar Soap From India
+      description: Vilvah's charcoal goat milk soap purifies and hydrates oily, acne-prone skin. Made on their own farm in Tamil Nadu. Ships to the US. Discovered on Mela.
+      alt_text: Vilvah charcoal goat milk soap bar on a stone dish with folded towels and eucalyptus on a marble counter
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/69fe28e0-c7c4-445e-8362-acde2744919a.png
+      shopatmela_url: https://www.shopatmela.com/l/6a13d585-8695-4131-bcfd-b222afb55a76
+      link: https://www.shopatmela.com/l/6a13d585-8695-4131-bcfd-b222afb55a76?utm_source=pinterest&utm_medium=social&utm_campaign=vilvah_w5&utm_content=charcoal_goatmilk_soap
+
+    - name: Frizz Free Hair Kit
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379723631"
+      title: Goat Milk Shampoo and Conditioner Hair Kit | Frizz Control From India
+      description: Vilvah's frizz free hair kit includes goat milk shampoo, cream conditioner, and hair serum. Made on their own farm in Tamil Nadu. Ships to the US. Discovered on Mela.
+      alt_text: Vilvah frizz free hair kit with goat milk shampoo, conditioner, and serum bottles on a wood bathroom shelf
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/790f793e-89a9-4468-b87f-1ddad71a9788.png
+      shopatmela_url: https://www.shopatmela.com/l/6a13d622-9a90-4851-ad8a-560637d93373
+      link: https://www.shopatmela.com/l/6a13d622-9a90-4851-ad8a-560637d93373?utm_source=pinterest&utm_medium=social&utm_campaign=vilvah_w5&utm_content=frizz_free_hair_kit
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/vilvah-store
+  checks:
+    brand_story:
+      result: pass
+      note: Farm-to-bottle story, own-farm sourcing visible on brand page
+    artisan_details:
+      result: pass
+      note: Goat milk / cold-pressed process named
+    cultural_context:
+      result: pass
+      note: Not applicable to this topic's framing (ingredient/process-led, not heritage-led)
+    aesthetic_match:
+      result: pass
+      note: Spa-calm brand positioning matches carousel scene styling
+    product_findability:
+      result: pass
+      note: Product names included in caption
+    mobile_responsive:
+      result: tbd
+      note: Needs verification
+  observations:
+    - theme: ""
+      severity: ""
+      status: ""
+      description: ""
+      mitigation: ""
+
+# NOTES
+notes:
+  category_note: "Beauty & wellness only has one onboarded Mela brand (Vilvah); jewelry was fully blocked this week (Isharya + Tarinika both staged in open PRs #16/#18)."
+  copy_quality: "Shipping/duty claim reused verbatim from the already-verified week-4 wording (no new unverified claim introduced)."
+  shipping_clarity: "Ships to the US from Vilvah. Duties included at checkout on US orders over $59 — verified against shopify_brands.py + cart-test note."
+  product_diversity: "3 new SKUs (foot cream, soap, hair kit) not used in any of the prior 4 Vilvah campaigns (11 products already featured)."
+  team_feedback: "Pending — staged for founder approval, not yet reviewed."
+  network_note: "This session could reach shopatmela.com directly (no Cloudflare challenge) and database.blotato.io, but not cdn.shopify.com/sharetribe.imgix.net (session network allowlist). Visual QC done against listing text + CSV, not a raw-source pixel diff."
