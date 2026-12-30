@@ -1,0 +1,169 @@
+# Mela Social Campaign — Isharya, week 4
+# Staged by the automated weekly staging run (social-automation-strategy.md), 2026-12-16.
+
+---
+# METADATA
+brand: Isharya
+brand_slug: isharya
+week: 4
+date_posted: null   # not scheduled yet; this run only stages
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Priya
+category: jewelry_and_accessories
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: fast   # vetted brand (3 prior campaign logs) + real product photos + CSV-verified in-stock listings
+hypothesis: "Testing angle #5 (occasion-in-America) with Priya lead on Isharya's statement jewelry: does a 'party season, one bold piece' situation hook out-save a craft/material-first framing?"
+gate_verdict: block   # BLOCK on the listing-live / destination-confirmation row only — see notes.verification_gaps. Visual source + render + copy rows all clear.
+coaching_notes: >
+  Diaspora anchor: present via the scene staging (festive candlelight, marigold-adjacent flowers
+  on the necklace scene, warm US-home occasion settings) more than the caption hook, which leans
+  on Priya's "hosting the occasion, dignified not costume-y" lane via a generic party-season hook
+  rather than a named festival. Could be sharper next time by naming a specific US occasion
+  (Diwali, a wedding season) rather than "party season" generically. Hook: "This party season
+  calls for jewelry nobody else in the room is wearing." First-frame: cover slide (Chunky Double
+  Hoops on marble tray) is product-forward, single clear focal point, legible at thumbnail scale.
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not submitted; staged only
+  destination: https://shopatmela.com/brands/isharya
+  caption: |
+    This party season calls for jewelry nobody else in the room is wearing.
+
+    Isharya makes bold, fashion forward jewelry in metal, stone, and enamel, built to be the boldest thing in the room. Pieces echo the opulence of Indian miniature painting and have been worn by stylists and on red carpets.
+
+    This week we're spotlighting three statement pieces: gold double hoops, a long tasseled necklace, and mirror work emerald earrings.
+
+    Featured in this carousel:
+    • Chunky Double Hoops
+    • Festive Frills Long Necklace
+    • Inayat Mirror & Hydro Emerald Statement Earrings
+
+    Ships to the US from Isharya.
+
+    Discover Isharya on Mela →
+
+    #Isharya #StatementJewelry #BoldJewelry #IndianDesignJewelry #DiscoveredOnMela
+
+  products:
+    - name: Chunky Double Hoops
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/aada7cfe-f2a6-497a-a5a9-223e6df11276.png
+      blotato_visual_id: f68489c9-0625-407c-8fac-6116c2770a5f
+      alt_text: Gold double hoop earrings with crystal baguette accents on a marble tray with dried eucalyptus, Isharya statement jewelry
+      price_usd: 61
+      dev_listing_id: 6a54b97a-77d6-4ff0-af07-0df7079b162c
+      shopatmela_url: https://www.shopatmela.com/l/6a54b97a-77d6-4ff0-af07-0df7079b162c
+      listing_verification: unverifiable_this_session   # see notes.verification_gaps; CSV Stock Status = In Stock, Dev_Listing_ID unique (no collision) -- see notes.dev_listing_id_collision_check
+      visual_qc_flag: "Fine detail piece (CZ/crystal baguette hoops) — founder eyeball requested before shipping per the morph-gate rule for detailed jewelry."
+
+    - name: Festive Frills Long Necklace
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/12dab6a4-4f1d-448d-8709-6c3035c2b52d.png
+      blotato_visual_id: 27c015ac-9ba3-4431-a771-12f1913ecc3d
+      alt_text: Long gold necklace with a green stone pendant and pearl tassel displayed on a linen bust with a lit candle, Isharya festive jewelry
+      price_usd: 49
+      dev_listing_id: 6a54bc56-e87b-4ef7-9239-ef236963e866
+      shopatmela_url: https://www.shopatmela.com/l/6a54bc56-e87b-4ef7-9239-ef236963e866
+      listing_verification: unverifiable_this_session
+      visual_qc_flag: "Fine detail piece (stone + pearl tassel) — founder eyeball requested before shipping per the morph-gate rule for detailed jewelry."
+
+    - name: Inayat Mirror & Hydro Emerald Statement Earrings
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/38b3a80b-f1b0-4b37-9343-30c25752ef4c.png
+      blotato_visual_id: 5ca89275-2e61-4de3-8f06-a3cae626efad
+      alt_text: Gold statement earrings with mirror work and an emerald green stone on folded linen beside candlelight, Isharya mirror jewelry
+      price_usd: 73
+      dev_listing_id: 6a54be97-7ad6-4c2c-84df-bfc128e5f8da
+      shopatmela_url: https://www.shopatmela.com/l/6a54be97-7ad6-4c2c-84df-bfc128e5f8da
+      listing_verification: unverifiable_this_session
+      visual_qc_flag: "Fine detail piece (mirror-cut motif + stone placement) — founder eyeball requested before shipping per the morph-gate rule for detailed jewelry."
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Gifting and Occasions
+      board_id: "1103593152379723628"
+
+  pins:
+    - name: Chunky Double Hoops
+      status: excluded   # not submitted this run; staged only
+      submission_id: null
+      board_id: "1103593152379723628"
+      title: Gold Double Hoop Earrings | Statement Jewelry From India
+      description: Isharya's Chunky Double Hoops are 18 karat gold plated with sparkling CZ accents, designed in India for everyday wear or dressing up. Ships to the US. Discovered on Mela.
+      alt_text: Gold double hoop earrings with crystal baguette accents on a marble tray with dried eucalyptus, Isharya statement jewelry
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/aada7cfe-f2a6-497a-a5a9-223e6df11276.png
+      shopatmela_url: https://www.shopatmela.com/l/6a54b97a-77d6-4ff0-af07-0df7079b162c
+      link: https://www.shopatmela.com/l/6a54b97a-77d6-4ff0-af07-0df7079b162c?utm_source=pinterest&utm_medium=social&utm_campaign=isharya_w4&utm_content=chunky_double_hoops
+
+    - name: Festive Frills Long Necklace
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379723628"
+      title: Gold Tasseled Necklace | Festive Statement Jewelry From India
+      description: Isharya's Festive Frills Long Necklace is crafted in brass with 18k gold plating, a green doublet stone, and pearl tassels. Ships to the US. Discovered on Mela.
+      alt_text: Long gold necklace with a green stone pendant and pearl tassel displayed on a linen bust with a lit candle, Isharya festive jewelry
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/12dab6a4-4f1d-448d-8709-6c3035c2b52d.png
+      shopatmela_url: https://www.shopatmela.com/l/6a54bc56-e87b-4ef7-9239-ef236963e866
+      link: https://www.shopatmela.com/l/6a54bc56-e87b-4ef7-9239-ef236963e866?utm_source=pinterest&utm_medium=social&utm_campaign=isharya_w4&utm_content=festive_frills_long_necklace
+
+    - name: Inayat Mirror & Hydro Emerald Statement Earrings
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379723628"
+      title: Mirror Work Emerald Earrings | Statement Jewelry From India
+      description: Isharya's Inayat earrings are gold plated with polki-cut mirror work and a hydro emerald center stone. Ships to the US. Discovered on Mela.
+      alt_text: Gold statement earrings with mirror work and an emerald green stone on folded linen beside candlelight, Isharya mirror jewelry
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/38b3a80b-f1b0-4b37-9343-30c25752ef4c.png
+      shopatmela_url: https://www.shopatmela.com/l/6a54be97-7ad6-4c2c-84df-bfc128e5f8da
+      link: https://www.shopatmela.com/l/6a54be97-7ad6-4c2c-84df-bfc128e5f8da?utm_source=pinterest&utm_medium=social&utm_campaign=isharya_w4&utm_content=inayat_mirror_hydro_emerald_earrings
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/isharya
+  checks:
+    brand_story: { result: tbd, note: "Could not load the live page this session (Cloudflare bot-challenge) -- see notes.verification_gaps." }
+    artisan_details: { result: tbd, note: "Same network gap as above." }
+    cultural_context: { result: tbd, note: "Same network gap as above." }
+    aesthetic_match: { result: tbd, note: "Same network gap as above." }
+    product_findability: { result: tbd, note: "Same network gap as above." }
+    mobile_responsive: { result: tbd, note: "Same network gap as above." }
+  observations: []
+
+# NOTES
+notes:
+  cooldown: >
+    clear — all 3 dev_listing_ids (6a54b97a, 6a54bc56, 6a54be97) are new: never featured in
+    isharya/week-1, week-2, or week-3 campaign logs. Prior isharya dev_listing_ids excluded:
+    6a54b62c (Amara Mirror Pearl Earrings, wk1), 6a54b651/6a54b7ba/6a54b85c (wk2),
+    6a54b62a/6a54b762/6a54b87c (wk3).
+  dev_listing_id_collision_check: >
+    isharya_products_classified.csv has the known Dev_Listing_ID drift bug documented in prior
+    isharya campaign logs (project_listing_id_drift_bug): 461 of 567 unique IDs in this CSV
+    appear on 2+ differently-named product rows. All 3 IDs selected here were checked
+    programmatically and confirmed to appear EXACTLY ONCE in the CSV (no collision), unlike the
+    first 3 candidates originally picked (6a54b664, 6a54b792, 6a54b7ec), which were each found to
+    collide with a second, differently-named product row and were dropped before any render was
+    requested, to avoid shipping a possibly-mislabeled product the way week-2/3 required manual
+    live-listing resolution for.
+  category_concentration: "clear -- see hemant-and-nandita/week-1-campaign.yaml notes for the shared last-3-posts check"
+  brand_recency: "clear -- last confirmed isharya post was week-1, posted 2026-08-27, well outside the 7-day window; week-2/3 status is 'staged' not confirmed-published"
+  verification_gaps: >
+    Same Cloudflare bot-challenge environment gap as hemant-and-nandita/week-1-campaign.yaml --
+    see that file's notes.verification_gaps for the full account (direct fetch, headless
+    Chromium, and blotato_create_source all blocked). Substitute verification used here: CSV
+    Stock Status = "In Stock", Dev_Listing_ID confirmed unique (no collision, see above), and
+    shopify_brands.py brand-level data for the no-duties-mentioned decision below.
+  shipping_claim_basis: >
+    "Ships to the US from Isharya" only (no duties claim) is sourced from shopify_brands.py:
+    us_duties: DDU (buyer pays duties at delivery, NOT prepaid), us_shipping:
+    calculated_free_over_threshold ($250 free), checked 2026-10-04, with a flagged
+    us_policy_mismatch between the policy page and a cart test. Per the caption guardrail,
+    duties are only named in copy when us_duties is DDP -- not true here, so duties were left
+    out entirely rather than guessed.

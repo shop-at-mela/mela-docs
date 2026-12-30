@@ -91,7 +91,8 @@ topics:
     platforms: [instagram, reddit]
     personas: [sarah, neha]
     source_brands: [any]
-    status: backlog
+    status: used
+    week_used: 1  # automated staging run 2026-12-16, Sarah lead; Reddit leg drafted (r/IndiaMoms candidate), not posted. See social/log/_education/returns-01-w1-campaign.yaml
 
   - id: sizing-01
     type: trust_service

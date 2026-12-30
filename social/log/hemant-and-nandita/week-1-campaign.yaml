@@ -1,0 +1,170 @@
+# Mela Social Campaign — Hemant & Nandita, week 1 (first-ever post for this brand)
+# Staged by the automated weekly staging run (social-automation-strategy.md), 2026-12-16.
+# Brand chosen from social/config/roster.yaml (unmerged PR #11 snapshot) priority_gaps list —
+# Hemant & Nandita has zero prior posts on Mela's social accounts.
+
+---
+# METADATA
+brand: Hemant & Nandita
+brand_slug: hemant-and-nandita
+week: 1
+date_posted: null   # not scheduled yet; this run only stages
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  - pinterest
+format: collection_carousel
+persona: Neha
+category: fashion
+
+# LEARNING (warmup — see pre-publish-gate.md Step 3)
+lane: full   # brand's first-ever post -> FULL lane per pre-publish-gate.md Step 0
+hypothesis: "Testing angle #2 (discovery) with Neha lead on Hemant & Nandita's resort wear: does a suitcase-economy situation hook (no longer needing someone to carry it over) out-save a generic vacation-dress framing?"
+gate_verdict: block   # BLOCK on the listing-live / destination-confirmation row only — see notes.verification_gaps. Visual source + render + copy rows all clear.
+coaching_notes: >
+  Diaspora anchor: present via the situation hook ("you used to need a cousin's suitcase") and
+  the US-home staging (packed suitcase, straw hat, plane ticket) in all three scene renders —
+  product photos can't carry text, so the scene is the primary anchor per visual-style-guide.md.
+  Hook: "You used to need a cousin's suitcase to bring home resort wear like this. Now it ships
+  straight to your door." Situation-first, untested hypothesis. First-frame: cover slide (Adya
+  Mini Dress scene) is product-forward per the grid-off rule, clean single focal point.
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+# INSTAGRAM
+instagram:
+  submission_id: null   # not submitted; staged only
+  destination: https://shopatmela.com/brands/hemant-and-nandita
+  caption: |
+    You used to need a cousin's suitcase to bring home resort wear like this. Now it ships straight to your door.
+
+    Hemant & Nandita designs travel ready dresses in the label's own prints, built for sun, evenings out, and everywhere in between. Each piece ships to the US, duties included, from the label's Noida studio.
+
+    This week we're spotlighting three of the label's dresses: a crisp white cotton mini, a floral halter mini, and a one shoulder evening dress.
+
+    Featured in this carousel:
+    • Adya Mini Dress
+    • Dani Short Dress
+    • Jiah One Shoulder Long Dress
+
+    Discover Hemant & Nandita on Mela →
+
+    #HemantAndNandita #ResortWear #VacationDresses #TravelReady #DiscoveredOnMela
+
+  products:
+    - name: Adya Mini Dress
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/77211df5-cde1-48a7-bc60-a49811b1e596.png
+      blotato_visual_id: e674dc99-70f2-445b-814e-1b7f340805f7
+      alt_text: Ivory cotton eyelet halter mini dress with collar laid on a sunlit linen bed beside an open suitcase, Hemant and Nandita resort wear
+      price_usd: 249
+      dev_listing_id: 6ae610b3-4d95-4e97-b6f0-98e3459f3337
+      shopatmela_url: https://www.shopatmela.com/l/6ae610b3-4d95-4e97-b6f0-98e3459f3337
+      listing_verification: unverifiable_this_session   # see notes.verification_gaps; CSV Stock Status = In Stock, Dev_Listing_ID present, no collision
+
+    - name: Dani Short Dress
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/a38f5e62-8dc9-4508-b854-9b2f74db7b65.png
+      blotato_visual_id: fc54616e-76a3-4fcb-b243-430bb6b949da
+      alt_text: Ivory and pink floral print halter mini dress with pompom trim laid on a sunlit bed with a straw hat and sandals, Hemant and Nandita resort wear
+      price_usd: 352
+      dev_listing_id: 6ae6156a-430d-4931-b812-63d718b46ce9
+      shopatmela_url: https://www.shopatmela.com/l/6ae6156a-430d-4931-b812-63d718b46ce9
+      listing_verification: unverifiable_this_session
+      note: >
+        Substituted for the originally-picked Aura Halter Neck Maxi Dress
+        (6ae6127a-31e1-4e7c-8294-335a614b171d), whose first render and one retry both came back
+        as a fringed draped shawl with no halter-dress silhouette, a likely morph/hallucination
+        against the source (viscose flower jacquard maxi dress, no fringe in the source
+        description). Dropped per pre-publish-gate.md's "re-render once, else drop/flag" rule;
+        Dani Short Dress substituted and rendered clean on first attempt.
+
+    - name: Jiah One Shoulder Long Dress
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/47255398-e176-4ad2-b815-d3213fd88022.png
+      blotato_visual_id: c151171d-581d-4bee-b37a-43fe0ec9e7c8
+      alt_text: Lilac one shoulder long dress with gold paisley print hanging in a sunlit closet beside a packed weekend bag, Hemant and Nandita evening wear
+      price_usd: 528
+      dev_listing_id: 6ae617d7-9e3e-41ae-a8d7-1e821a9579e0
+      shopatmela_url: https://www.shopatmela.com/l/6ae617d7-9e3e-41ae-a8d7-1e821a9579e0
+      listing_verification: unverifiable_this_session
+
+# PINTEREST
+pinterest:
+  boards:
+    - name: Indian Ethnic Wear & Hand-Embroidered Fashion   # category-routing.yaml fashion.boards.pinterest "apparel" entry; closest available non-footwear fashion board. FLAG: resort wear is not traditional embroidery/ethnic wear -- board-fit judgment call for the founder, same pattern as prior board-fit flags (e.g. Baby Forest -> Organic Indian Baby Clothes).
+      board_id: "1103593152379779116"
+
+  pins:
+    - name: Adya Mini Dress
+      status: excluded   # not submitted this run; staged only
+      submission_id: null
+      board_id: "1103593152379779116"
+      title: Ivory Cotton Eyelet Halter Mini Dress | Resort Wear From India
+      description: Hemant & Nandita's Adya Mini Dress is a breathable cotton cambric halter dress with a collar, designed in India for resort and vacation wear. Ships to the US. Discovered on Mela.
+      alt_text: Ivory cotton eyelet halter mini dress with collar laid on a sunlit linen bed beside an open suitcase, Hemant and Nandita resort wear
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/77211df5-cde1-48a7-bc60-a49811b1e596.png
+      shopatmela_url: https://www.shopatmela.com/l/6ae610b3-4d95-4e97-b6f0-98e3459f3337
+      link: https://www.shopatmela.com/l/6ae610b3-4d95-4e97-b6f0-98e3459f3337?utm_source=pinterest&utm_medium=social&utm_campaign=hemantandnandita_w1&utm_content=adya_mini_dress
+
+    - name: Dani Short Dress
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379779116"
+      title: Ivory Floral Print Halter Dress | Resort Wear From India
+      description: Hemant & Nandita's Dani Short Dress is an ivory chintz floral print halter dress with lace trim, designed in India for a springtime getaway. Ships to the US. Discovered on Mela.
+      alt_text: Ivory and pink floral print halter mini dress with pompom trim laid on a sunlit bed with a straw hat and sandals, Hemant and Nandita resort wear
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/a38f5e62-8dc9-4508-b854-9b2f74db7b65.png
+      shopatmela_url: https://www.shopatmela.com/l/6ae6156a-430d-4931-b812-63d718b46ce9
+      link: https://www.shopatmela.com/l/6ae6156a-430d-4931-b812-63d718b46ce9?utm_source=pinterest&utm_medium=social&utm_campaign=hemantandnandita_w1&utm_content=dani_short_dress
+
+    - name: Jiah One Shoulder Long Dress
+      status: excluded
+      submission_id: null
+      board_id: "1103593152379779116"
+      title: Lilac Paisley One Shoulder Long Dress | Evening Wear From India
+      description: Hemant & Nandita's Jiah One Shoulder Long Dress is a lilac polyester satin lycra gown with a gold paisley print, designed in India for warm evenings. Ships to the US. Discovered on Mela.
+      alt_text: Lilac one shoulder long dress with gold paisley print hanging in a sunlit closet beside a packed weekend bag, Hemant and Nandita evening wear
+      image_url: https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/47255398-e176-4ad2-b815-d3213fd88022.png
+      shopatmela_url: https://www.shopatmela.com/l/6ae617d7-9e3e-41ae-a8d7-1e821a9579e0
+      link: https://www.shopatmela.com/l/6ae617d7-9e3e-41ae-a8d7-1e821a9579e0?utm_source=pinterest&utm_medium=social&utm_campaign=hemantandnandita_w1&utm_content=jiah_one_shoulder_long_dress
+
+# UX REVIEW
+ux_review:
+  destination_url: https://shopatmela.com/brands/hemant-and-nandita
+  checks:
+    brand_story: { result: tbd, note: "Could not load the live page this session (Cloudflare bot-challenge blocked both direct fetch and blotato_create_source) -- see notes.verification_gaps." }
+    artisan_details: { result: tbd, note: "Same network gap as above." }
+    cultural_context: { result: tbd, note: "Same network gap as above." }
+    aesthetic_match: { result: tbd, note: "Same network gap as above." }
+    product_findability: { result: tbd, note: "Same network gap as above." }
+    mobile_responsive: { result: tbd, note: "Same network gap as above." }
+  observations: []
+
+# NOTES
+notes:
+  selection_rationale: >
+    Hemant & Nandita appears in social/config/roster.yaml's priority_gaps list (unmerged PR #11,
+    a brand-coverage validator snapshot of shopatmela.com/brands fetched 2026-11-13) as a brand
+    with zero prior named posts, alongside Saphed, Needledust, and Masilo. Needledust is already
+    being staged in the still-open PR #17 (week-of-2026-12-09); this run covers Hemant & Nandita
+    to make progress on the same gap. Brand slug "hemant-and-nandita" and category (fashion)
+    confirmed against that same roster snapshot and shopify_brands.py.
+  cooldown: "clear -- brand has zero prior campaign log entries anywhere in social/log/"
+  category_concentration: "clear -- last 3 real product tiles (merged, most recent first) were baby_and_kids (Ankid), beauty_and_wellness (Vilvah), fashion (Needledust); no 3-in-a-row repeat. This run's 2 brand picks (fashion + jewelry_and_accessories) are also 2 different categories per Phase 1."
+  brand_recency: "clear -- brand has never posted"
+  verification_gaps: >
+    shopatmela.com returned a Cloudflare bot-challenge (HTTP 403, "Just a moment...") to every
+    fetch attempt this session: direct curl, headless Chromium (Playwright), and
+    blotato_create_source all hit the same wall on both the brand page and all 3 product
+    listing URLs. This is an environment/vendor-side gap (same category as the 2026-09-30 and
+    2026-11-25 runs' network blockers), not a content defect. Substitute verification used:
+    classified CSV Stock Status = "In Stock", Dev_Listing_ID present and NOT a duplicate/collision
+    anywhere else in the CSV (checked programmatically), and shopify_brands.py brand-level data
+    (brand_story, brand_craft, us_shipping, us_duties) for the caption's shipping/duties claim.
+    This does not substitute for an actual open-listing check. Per pre-publish-gate.md this BLOCKs
+    the "destination confirmed live" / listing-live hard-fail row specifically; everything else
+    (visual source, visual render, copy content) cleared. Flagged for the founder's local-session
+    verification before scheduling, same pattern as precedent.
+  shipping_claim_basis: >
+    "Ships to the US, duties included" is sourced from shopify_brands.py: us_duties: DDP,
+    us_shipping: calculated_free_over_threshold ($199 free), checked 2026-10-04. Per the caption
+    guardrail, duties are only named in copy when us_duties is DDP -- confirmed true here.

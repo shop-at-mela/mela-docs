@@ -1,0 +1,107 @@
+# Mela Social Campaign — Education (trust_service), topic returns-01
+# Staged by the automated weekly staging run (social-automation-strategy.md), 2026-12-16.
+# Brand-agnostic, so filed under log/_education/ rather than a brand folder.
+
+brand: null
+brand_slug: _education
+week: 1
+date_posted: null
+status: staged   # staged | scheduled | published
+platforms:
+  - instagram
+  # trust_service also routes to Reddit per content_types.yaml -- draft built below (Reddit is
+  # manual-only per reddit-strategy.md, never scheduled via Blotato).
+persona: Sarah
+category: null
+content_type: trust_service
+topic_id: returns-01
+format: educational_carousel
+
+lane: full   # education -> FULL lane per pre-publish-gate.md Step 0
+hypothesis: "Testing angle #4 (claim-decoded, reassurance) with Sarah lead on the returns-01 topic: does a step-by-step 'here's what actually happens' process card out-save a vague 'yes you can return it' reassurance?"
+gate_verdict: ship   # fully verified locally -- no network dependency for this tile at all
+coaching_notes: >
+  Diaspora anchor: present as a loss-aversion / trust-repair situation hook ("worried a small
+  India-based brand means no going back if something's wrong"), anchored at the shopper's
+  situation, not identity, per visual-style-guide.md. Hook: curiosity + loss-aversion trigger,
+  untested hypothesis. First-frame: verified directly -- both slides render cleanly at 1080x1080,
+  single clear headline, watermark legible bottom-right on both the cream and navy panels, no
+  overflow or clipped text.
+northstar_metric:
+  instagram_saves: null
+  pinterest_outbound_clicks: null
+
+instagram:
+  submission_id: null
+  destination: https://shopatmela.com/?utm_source=instagram&utm_medium=social&utm_campaign=returns01_w1&utm_content=returns_explained
+  caption: |
+    Worried a small India-based brand means no going back if something's wrong?
+
+    Here's what actually happens. Before you buy, check the brand's own return policy, it varies brand to brand same as shipping does. If something's off, you email the maker directly, not a call center script. Returns ship back to India, so budget more time than a US return label takes. From there, a refund or exchange is the brand's own call. Mela discovers the brand. The brand handles what happens next.
+
+    No guesswork, just how it works.
+
+    Discover brands on Mela →
+
+    #ReturnsPolicy #ShopIndian #ShippingExplained #DiscoveredOnMela
+
+  # Education Visual System (trust_service): navy + marigold worn openly, no product.
+  # Both slides built and rendered entirely locally (HTML/CSS -> PNG, headless Chromium,
+  # no network access needed) -- no verification gap on this tile at all.
+  image_url:
+    - https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/d2d53359-0b96-4ed2-aae3-410f2a25d1f9.png  # slide 1: "if it doesn't work out, here's what happens" process card (repurposed shipping-timeline.html layout)
+    - https://database.blotato.io/storage/v1/object/public/public_media/40ff5931-a86e-4c86-8caf-693002fc13d9/b54b6e99-dc7f-452e-8295-7d6a77561fea.png  # slide 2: myth-vs-fact on returns (myth-vs-fact.html)
+  alt_text:
+    - Navy and cream Mela card titled If it doesn't work out, here's what happens, listing four steps for returning an order from an India-based brand
+    - Myth versus fact card about returns from a small India-based brand, saying you can always reach the brand directly for a return or exchange
+
+reddit_draft:
+  # Draft only, per /social-launch Phase 3b + reddit-strategy.md: Reddit is manual, founder/team
+  # voice only, never scheduled via Blotato, affiliation always disclosed. Candidate subreddit
+  # from reddit-strategy.md's "already active" list -- confirm current self-promo rules before
+  # posting, do not assume they are unchanged since that doc was written.
+  candidate_subreddit: r/IndiaMoms
+  mode: "original informational post (mode 2, reddit-strategy.md) -- value-first, Mela mentioned once, disclosed"
+  title: "What actually happens if you need to return something you ordered from a small India-based brand?"
+  body: |
+    I've been slowly figuring out the realities of ordering direct from small Indian labels (I'm building a discovery site for exactly this, full disclosure), and the return question comes up a lot, so here's what I've learned asking brands directly.
+
+    Before you buy, check that specific brand's own return policy. It is not standardized. Some are generous, some are final sale, and it is almost always on the product page or FAQ.
+
+    If something is wrong, you are usually emailing the brand directly rather than a call center. Response times vary, but most of the smaller, hands-on labels are pretty responsive since it is literally their name on it.
+
+    If a return is approved, it ships back to India, so budget real time, more than a US return label takes.
+
+    From there it is the brand's own policy whether you get a refund or an exchange.
+
+    Curious what return experiences other people here have actually had, good or bad, with direct-to-US India-based brands.
+  status: drafted_not_posted
+
+ux_review:
+  checks:
+    claim_verification:
+      result: pass
+      note: >
+        No specific numeric claim made (no day-range promise, no "most brands accept returns"
+        statistic). Framed entirely as process ("you reach the brand directly," "policies vary")
+        rather than an outcome guarantee -- matches ship-01's precedent of honest hedging over a
+        blanket promise. Affiliate framing correct throughout (Mela discovers, the brand
+        resolves). Not a verify:true topic in education-topics.yaml.
+  observations: []
+
+notes:
+  type_alternation: >
+    trust_service. Last confirmed-merged education topic on main is craft-kantha
+    (cultural_education, week-of-2026-11-25). Two more topics are staged in still-open unmerged
+    PRs ahead of this one in time: quality-fizzy (trust_service, PR #16 week-of-2026-12-02) and
+    craft-ayurveda-baby (cultural_education, PR #17 week-of-2026-12-09) -- continuing that same
+    alternation sequence, this pick is trust_service again, following craft-ayurveda-baby.
+  topic_selection: >
+    Picked returns-01 over the other backlog trust_service candidates (trust-vetting-01,
+    trust-customs-duties-01, trust-gifting-international-01) specifically because it does NOT
+    carry a verify:true flag -- those three all require confirming specific internal/numeric
+    claims (vetting criteria, duty amounts) this session had no way to verify given the
+    Cloudflare network block (see the two product campaign logs' notes.verification_gaps).
+    returns-01 is brand-agnostic and process-only, so it was fully buildable and fully QC'able
+    without any live-site dependency.
+  verification_gaps: "None -- this tile needed no live listing or brand-page fetch at all."
